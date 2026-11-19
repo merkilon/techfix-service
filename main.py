@@ -37,13 +37,24 @@ ALLOWED_STATUSES = [
 ]
 
 
+def normalize_ua_phone(raw: str) -> Optional[str]:
+    cleaned = re.sub(r"[\s\-\(\)]", "", raw.strip())
+    if not re.match(r"^\+?3?8?0\d{9}$", cleaned):
+        return None
+    if cleaned.startswith("0"):
+        return "+38" + cleaned
+    if cleaned.startswith("380"):
+        return "+" + cleaned
+    return cleaned
+
+
 class OrderModel(Base):
     __tablename__ = "orders"
 
     id = Column(Integer, primary_key=True, index=True)
     track_code = Column(String(20), unique=True, index=True, nullable=False)
     client_name = Column(String(100), nullable=False)
-    phone = Column(String(25), nullable=False)
+    phone = Column(String(25), index=True, nullable=False)
     device_type = Column(String(80), nullable=False)
     issue = Column(String(500), nullable=False)
     estimated_price = Column(String(80), default="За результатами діагностики")
@@ -150,14 +161,10 @@ class OrderCreate(BaseModel):
     @field_validator("phone")
     @classmethod
     def validate_ua_phone(cls, v: str) -> str:
-        cleaned = re.sub(r"[\s\-\(\)]", "", v.strip())
-        if not re.match(r"^\+?3?8?0\d{9}$", cleaned):
+        normalized = normalize_ua_phone(v)
+        if not normalized:
             raise ValueError("Введіть коректний номер телефону (формат +380XXXXXXXXX або 0XXXXXXXXX)")
-        if cleaned.startswith("0"):
-            cleaned = "+38" + cleaned
-        elif cleaned.startswith("380"):
-            cleaned = "+" + cleaned
-        return cleaned
+        return normalized
 
 
 class OrderUpdate(BaseModel):
@@ -211,17 +218,13 @@ class B2BCreate(BaseModel):
     def validate_contact_info(cls, v: str) -> str:
         cleaned = v.strip()
         email_pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-        phone_cleaned = re.sub(r"[\s\-\(\)]", "", cleaned)
-        phone_pattern = r"^\+?3?8?0\d{9}$"
-
         if re.match(email_pattern, cleaned):
             return cleaned.lower()
-        if re.match(phone_pattern, phone_cleaned):
-            if phone_cleaned.startswith("0"):
-                return "+38" + phone_cleaned
-            if phone_cleaned.startswith("380"):
-                return "+" + phone_cleaned
-            return phone_cleaned
+
+        normalized_phone = normalize_ua_phone(cleaned)
+        if normalized_phone:
+            return normalized_phone
+
         raise ValueError("Введіть коректний Email або номер телефону (0XXXXXXXXX)")
 
 
@@ -252,7 +255,20 @@ def verify_admin_token(authorization: Optional[str] = Header(default=None)):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Недійсний токен доступу")
 
 
-app = FastAPI(title="TechFix Service Center API", version="1.2.0")
+def serialize_public_order(order: OrderModel) -> dict:
+    return {
+        "track_code": order.track_code,
+        "client_name": order.client_name,
+        "device_type": order.device_type,
+        "issue": order.issue,
+        "estimated_price": order.estimated_price,
+        "status": order.status,
+        "admin_comment": order.admin_comment or "",
+        "created_at": order.created_at.isoformat(),
+    }
+
+
+app = FastAPI(title="TechFix Service Center API", version="1.3.0")
 
 if os.path.isdir("static"):
     app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -285,16 +301,42 @@ def create_order(payload: OrderCreate, db: Session = Depends(get_db)):
     new_order.track_code = f"TF-{100 + new_order.id}"
     db.commit()
     db.refresh(new_order)
+    res = serialize_public_order(new_order)
+    res["id"] = new_order.id
+    return res
+
+
+@app.get("/api/orders/lookup")
+def lookup_orders(query: str, db: Session = Depends(get_db)):
+    raw = query.strip()
+    if not raw:
+        raise HTTPException(status_code=400, detail="Введіть трек-код або номер телефону")
+
+    normalized_phone = normalize_ua_phone(raw)
+    if normalized_phone:
+        orders = (
+            db.query(OrderModel)
+            .filter(OrderModel.phone == normalized_phone)
+            .order_by(OrderModel.id.desc())
+            .all()
+        )
+        if not orders:
+            raise HTTPException(status_code=404, detail="Заявок за цим номером телефону не знайдено")
+        return {
+            "search_type": "phone",
+            "orders": [serialize_public_order(o) for o in orders],
+        }
+
+    normalized_code = raw.upper()
+    order = db.query(OrderModel).filter(OrderModel.track_code == normalized_code).first()
+    if not order:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Замовлення «{normalized_code}» не знайдено. Перевірте код або введіть номер телефону (0XXXXXXXXX).",
+        )
     return {
-        "id": new_order.id,
-        "track_code": new_order.track_code,
-        "client_name": new_order.client_name,
-        "device_type": new_order.device_type,
-        "issue": new_order.issue,
-        "estimated_price": new_order.estimated_price,
-        "status": new_order.status,
-        "admin_comment": new_order.admin_comment or "",
-        "created_at": new_order.created_at.isoformat(),
+        "search_type": "track_code",
+        "orders": [serialize_public_order(order)],
     }
 
 
@@ -304,16 +346,7 @@ def get_order_by_track(track_code: str, db: Session = Depends(get_db)):
     order = db.query(OrderModel).filter(OrderModel.track_code == normalized).first()
     if not order:
         raise HTTPException(status_code=404, detail=f"Замовлення з кодом {normalized} не знайдено")
-    return {
-        "track_code": order.track_code,
-        "client_name": order.client_name,
-        "device_type": order.device_type,
-        "issue": order.issue,
-        "estimated_price": order.estimated_price,
-        "status": order.status,
-        "admin_comment": order.admin_comment or "",
-        "created_at": order.created_at.isoformat(),
-    }
+    return serialize_public_order(order)
 
 
 @app.post("/api/b2b", status_code=status.HTTP_201_CREATED)

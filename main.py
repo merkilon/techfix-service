@@ -15,7 +15,7 @@ from sqlalchemy import Column, DateTime, Integer, String, create_engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 # --- Конфигурация БД и безопасности ---
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./techfix.db")
+DATABASE_URL = os.getenv("postgresql://postgres.yyayhpivioofiwjvvoek:[G0ldenAge2020T3]@aws-0-eu-west-1.pooler.supabase.com:5432/postgres", "sqlite:///./techfix.db")
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 

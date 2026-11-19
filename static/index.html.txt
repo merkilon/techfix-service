@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFix — Сервісний центр ремонту техніки та IT-підтримки</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: var(--dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-admin {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-admin:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero & Tracker */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 56px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .tracker-card {
+      background: var(--surface);
+      color: var(--text);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .tracker-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .tracker-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tracker-hints {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hint-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      cursor: pointer;
+      font-family: monospace;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hint-chip:hover {
+      background: #e0e7ff;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Cards Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    /* Two-Column Forms & Calculator */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    input.invalid,
+    textarea.invalid {
+      border-color: var(--danger);
+      background: #fff8f8;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .calc-result {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .calc-total {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Alerts & Progress */
+    .alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .alert.visible {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .status-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .step {
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .step.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* B2B Section */
+    .b2b-box {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-sm {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-bar">
+    <a href="#" class="logo">TechFix <span>IT &amp; Repair</span></a>
+    <nav aria-label="Головна навігація">
+      <a href="#services">Послуги та прайс</a>
+      <a href="#order-section">Калькулятор і заявка</a>
+      <a href="#b2b-section">Співпраця (B2B)</a>
+    </nav>
+    <button type="button" class="btn btn-admin" id="openAdminBtn">🔒 Панель майстра</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero + Live Order Tracker -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Професійний ремонт техніки та IT-супровід бізнесу</h1>
+        <p>Швидка діагностика ноутбуків, ПК, смартфонів і мережевого обладнання. Оформлюйте заявку онлайн та відстежуйте статус ремонту в реальному часі.</p>
+        <a href="#order-section" class="btn btn-primary">Створити заявку на ремонт</a>
+      </div>
+
+      <div class="tracker-card">
+        <h2>Відстежити статус замовлення</h2>
+        <p style="font-size: 0.9rem; color: var(--muted);">Введіть трек-номер, отриманий при реєстрації заявки:</p>
+        <form class="tracker-form" id="trackForm" novalidate>
+          <input type="text" id="trackInput" placeholder="Наприклад, TF-101" aria-label="Трек-номер замовлення" required>
+          <button type="submit" class="btn btn-primary">Перевірити</button>
+        </form>
+        <div class="tracker-hints">
+          Тестові коди в базі:
+          <button type="button" class="hint-chip" data-code="TF-101">TF-101</button>
+          <button type="button" class="hint-chip" data-code="TF-102">TF-102</button>
+          <button type="button" class="hint-chip" data-code="TF-103">TF-103</button>
+        </div>
+        <div id="trackResult" class="alert" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Послуги та базовий прайс</h2>
+      <p class="section-sub">Оберіть потрібну послугу — вона автоматично підставиться у форму заявки.</p>
+      <div class="services-grid">
+        <article class="card">
+          <div>
+            <h3>Чистка та заміна термоінтерфейсу</h3>
+            <p>Повне розбирання ноутбука або ПК, очищення системи охолодження від пилу, заміна термопасти та термопрокладок.</p>
+          </div>
+          <div class="price-row">
+            <span class="price-tag">від 750 грн</span>
+            <button type="button" class="btn btn-outline select-service-btn" data-device="Ноутбук" data-issue="Чистка системи охолодження та заміна термопасти" data-price="750 грн">Замовити</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Модульний та компонентний ремонт</h3>
+            <p>Заміна матриць, клавіатур, акумуляторів, роз'ємів живлення та відновлення ланцюгів живлення материнських плат.</p>
+          </div>
+          <div class="price-row">
+            <span class="price-tag">від 1100 грн</span>
+            <button type="button" class="btn btn-outline select-service-btn" data-device="Ноутбук" data-issue="Діагностика та ремонт апаратної частини" data-price="від 1100 грн">Замовити</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Налаштування мереж та MikroTik</h3>
+            <p>Проєктування локальних мереж, налаштування маршрутизаторів MikroTik, VLAN, VPN-тунелів та резервування інтернету.</p>
+          </div>
+          <div class="price-row">
+            <span class="price-tag">від 1200 грн</span>
+            <button type="button" class="btn btn-outline select-service-btn" data-device="Мережеве обладнання" data-issue="Налаштування мережевого обладнання та маршрутизації" data-price="від 1200 грн">Замовити</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Встановлення ОС та оптимізація</h3>
+            <p>Інсталяція Windows / Linux, налаштування драйверів, антивірусного захисту та перенесення даних без втрат.</p>
+          </div>
+          <div class="price-row">
+            <span class="price-tag">600 грн</span>
+            <button type="button" class="btn btn-outline select-service-btn" data-device="ПК / Робоча станція" data-issue="Встановлення ОС, драйверів та базового ПЗ" data-price="600 грн">Замовити</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Ремонт смартфонів та планшетів</h3>
+            <p>Заміна дисплейних модулів, батарей, шлейфів зарядки та відновлення після потрапляння вологи.</p>
+          </div>
+          <div class="price-row">
+            <span class="price-tag">від 900 грн</span>
+            <button type="button" class="btn btn-outline select-service-btn" data-device="Смартфон / Планшет" data-issue="Заміна компонентів смартфона / діагностика" data-price="від 900 грн">Замовити</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Відновлення даних з носіїв</h3>
+            <p>Відновлення видалених файлів та пошкоджених розділів із SSD, HDD та флеш-накопичувачів.</p>
+          </div>
+          <div class="price-row">
+            <span class="price-tag">від 1000 грн</span>
+            <button type="button" class="btn btn-outline select-service-btn" data-device="Накопичувач даних" data-issue="Відновлення втрачених даних з носія" data-price="від 1000 грн">Замовити</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator + Order Form -->
+  <section id="order-section">
+    <div class="container split-grid">
+      <!-- Calculator -->
+      <div class="card">
+        <h2>Калькулятор вартості ремонту</h2>
+        <p style="margin-bottom: 16px;">Попередній розрахунок вартості та орієнтовного часу виконання робіт.</p>
+
+        <div class="form-group">
+          <label for="calcDevice">Тип пристрою</label>
+          <select id="calcDevice">
+            <option value="Ноутбук" data-mult="1">Ноутбук</option>
+            <option value="ПК / Робоча станція" data-mult="1.1">ПК / Робоча станція</option>
+            <option value="Смартфон / Планшет" data-mult="0.9">Смартфон / Планшет</option>
+            <option value="Мережеве обладнання" data-mult="1.3">Мережеве обладнання</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="calcService">Характер робіт</label>
+          <select id="calcService">
+            <option value="Чистка та профілактика" data-base="750" data-time="2–3 години">Чистка та заміна термопасти (750 грн)</option>
+            <option value="Встановлення та налаштування ПЗ" data-base="600" data-time="1–2 години">Встановлення ОС та ПЗ (600 грн)</option>
+            <option value="Заміна комплектуючого модуля" data-base="1100" data-time="1 день">Заміна екрана / батареї / роз'єму (1100 грн)</option>
+            <option value="Складний ремонт плати / пайка" data-base="1800" data-time="2–3 дні">Компонентний ремонт плати (1800 грн)</option>
+            <option value="Налаштування мережі / VPN" data-base="1200" data-time="3–4 години">Налаштування мережевої інфраструктури (1200 грн)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="calcUrgent" style="width: auto;">
+            Терміновий ремонт поза чергою (+30%)
+          </label>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <div style="font-size: 0.85rem; color: var(--muted);">Орієнтовна вартість:</div>
+            <div class="calc-total" id="calcPriceOutput">750 грн</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.85rem; color: var(--muted);">Термін:</div>
+            <strong id="calcTimeOutput">2–3 години</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-outline" id="applyCalcBtn" style="width: 100%;">Перенести розрахунок у заявку →</button>
+      </div>
+
+      <!-- Order Form -->
+      <div class="card">
+        <h2>Оформити онлайн-заявку</h2>
+        <p style="margin-bottom: 16px;">Заповніть форму — система зареєструє звернення в базі та видасть трек-код.</p>
+
+        <form id="orderForm" novalidate>
+          <div class="form-group">
+            <label for="clientName">Ваше ім'я *</label>
+            <input type="text" id="clientName" placeholder="Олена Бондаренко" required>
+            <div class="error-msg" id="errClientName">Введіть ім'я (мінімум 2 символи)</div>
+          </div>
+
+          <div class="form-group">
+            <label for="clientPhone">Контактний телефон *</label>
+            <input type="tel" id="clientPhone" placeholder="+380991234567" required>
+            <div class="error-msg" id="errClientPhone">Введіть коректний український номер (+380XXXXXXXXX)</div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderDevice">Тип пристрою *</label>
+            <select id="orderDevice">
+              <option value="Ноутбук">Ноутбук</option>
+              <option value="ПК / Робоча станція">ПК / Робоча станція</option>
+              <option value="Смартфон / Планшет">Смартфон / Планшет</option>
+              <option value="Мережеве обладнання">Мережеве обладнання</option>
+              <option value="Накопичувач даних">Накопичувач даних</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderIssue">Опис несправності *</label>
+            <textarea id="orderIssue" rows="3" placeholder="Опишіть проблему або бажану послугу..." required></textarea>
+            <div class="error-msg" id="errOrderIssue">Опишіть проблему детальніше (мінімум 5 символів)</div>
+          </div>
+
+          <input type="hidden" id="orderEstimatedPrice" value="За результатами діагностики">
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Відправити заявку</button>
+        </form>
+
+        <div id="orderAlert" class="alert" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Cooperation -->
+  <section id="b2b-section">
+    <div class="container">
+      <div class="b2b-box split-grid">
+        <div>
+          <h2 class="section-title">Налагодження співпраці (B2B)</h2>
+          <p style="margin-bottom: 14px;">Запрошуємо до партнерства локальні компанії, офіси, торгові мережі та постачальників комплектуючих.</p>
+          <ul style="padding-left: 20px; color: var(--muted);">
+            <li>Абонентське обслуговування комп'ютерної техніки та мереж офісу</li>
+            <li>Пріоритетний ремонт за безготівковим розрахунком</li>
+            <li>Оптові закупівлі комплектуючих та витратних матеріалів</li>
+          </ul>
+        </div>
+
+        <form id="b2bForm" novalidate>
+          <div class="form-group">
+            <label for="b2bCompany">Назва організації / ФОП *</label>
+            <input type="text" id="b2bCompany" placeholder="ТОВ «Смарт-Рітейл»" required>
+            <div class="error-msg" id="errB2bCompany">Вкажіть назву організації</div>
+          </div>
+
+          <div class="form-group">
+            <label for="b2bPerson">Контактна особа *</label>
+            <input type="text" id="b2bPerson" placeholder="Максим Кравчук" required>
+            <div class="error-msg" id="errB2bPerson">Вкажіть ім'я контактної особи</div>
+          </div>
+
+          <div class="form-group">
+            <label for="b2bContact">Телефон або Email для зв'язку *</label>
+            <input type="text" id="b2bContact" placeholder="partner@company.ua або +380..." required>
+            <div class="error-msg" id="errB2bContact">Введіть коректні контактні дані</div>
+          </div>
+
+          <div class="form-group">
+            <label for="b2bType">Напрям співпраці</label>
+            <select id="b2bType">
+              <option value="IT-аутсорсинг та обслуговування офісу">IT-аутсорсинг та обслуговування офісу</option>
+              <option value="Корпоративний договір на ремонт техніки">Корпоративний договір на ремонт техніки</option>
+              <option value="Постачання комплектуючих та обладнання">Постачання комплектуючих та обладнання</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="b2bDetails">Коментар або пропозиція *</label>
+            <textarea id="b2bDetails" rows="2" placeholder="Коротко опишіть потреби вашої компанії..." required></textarea>
+            <div class="error-msg" id="errB2bDetails">Додайте короткий опис запиту (мінімум 5 символів)</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Надіслати запит на співпрацю</button>
+          <div id="b2bAlert" class="alert" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>TechFix Service Platform &copy; 2026 — Клієнт-серверний вебзастосунок (FastAPI + PostgreSQL)</p>
+  </div>
+</footer>
+
+<!-- Admin Login Modal -->
+<div class="modal-backdrop" id="loginModal" aria-hidden="true">
+  <div class="modal modal-sm" role="dialog" aria-labelledby="loginModalTitle">
+    <div class="modal-header">
+      <h3 id="loginModalTitle">Авторизація майстра</h3>
+      <button type="button" class="btn btn-outline" id="closeLoginModal" style="padding: 4px 10px;">✕</button>
+    </div>
+    <form id="adminLoginForm" novalidate>
+      <div class="form-group">
+        <label for="adminPasswordInput">Пароль доступу до панелі</label>
+        <input type="password" id="adminPasswordInput" placeholder="Введіть пароль адміністратора" required>
+        <div class="error-msg" id="errAdminLogin"></div>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
+        Тестовий пароль за замовчуванням: <code>admin2026</code>
+      </p>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Увійти в систему</button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Dashboard Modal -->
+<div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-labelledby="adminModalTitle">
+    <div class="modal-header">
+      <h3 id="adminModalTitle">Панель керування сервісного центру</h3>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn btn-outline" id="refreshAdminBtn" style="padding: 6px 12px;">↻ Оновити</button>
+        <button type="button" class="btn btn-danger" id="logoutAdminBtn">Вийти</button>
+        <button type="button" class="btn btn-outline" id="closeAdminModal" style="padding: 6px 12px;">✕</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="ordersTab">Заявки на ремонт</button>
+      <button type="button" class="tab-btn" data-tab="b2bTab">B2B-співпраця</button>
+    </div>
+
+    <div id="ordersTab" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Код</th>
+            <th>Клієнт / Телефон</th>
+            <th>Пристрій та проблема</th>
+            <th>Оцінка</th>
+            <th>Статус</th>
+            <th>Дія</th>
+          </tr>
+        </thead>
+        <tbody id="adminOrdersBody"></tbody>
+      </table>
+    </div>
+
+    <div id="b2bTab" class="table-wrap" style="display: none;">
+      <table>
+        <thead>
+          <tr>
+            <th>Організація</th>
+            <th>Контактна особа</th>
+            <th>Зв'язок</th>
+            <th>Напрям</th>
+            <th>Деталі</th>
+          </tr>
+        </thead>
+        <tbody id="adminB2bBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STATUS_LIST = [
+    "Прийнято в роботу",
+    "Діагностика",
+    "В ремонті",
+    "Готово до видачі"
+  ];
+
+  // --- Calculator ---
+  const calcDevice = document.getElementById("calcDevice");
+  const calcService = document.getElementById("calcService");
+  const calcUrgent = document.getElementById("calcUrgent");
+  const calcPriceOutput = document.getElementById("calcPriceOutput");
+  const calcTimeOutput = document.getElementById("calcTimeOutput");
+
+  function recalculate() {
+    const mult = parseFloat(calcDevice.selectedOptions[0].dataset.mult);
+    const base = parseFloat(calcService.selectedOptions[0].dataset.base);
+    const time = calcService.selectedOptions[0].dataset.time;
+    let total = Math.round((base * mult) / 10) * 10;
+    if (calcUrgent.checked) {
+      total = Math.round((total * 1.3) / 10) * 10;
+    }
+    calcPriceOutput.textContent = `${total} грн`;
+    calcTimeOutput.textContent = calcUrgent.checked ? `Терміново (${time})` : time;
+  }
+
+  calcDevice.addEventListener("change", recalculate);
+  calcService.addEventListener("change", recalculate);
+  calcUrgent.addEventListener("change", recalculate);
+
+  document.getElementById("applyCalcBtn").addEventListener("click", () => {
+    document.getElementById("orderDevice").value = calcDevice.value;
+    const urgentText = calcUrgent.checked ? " [ТЕРМІНОВО]" : "";
+    document.getElementById("orderIssue").value = `${calcService.value}${urgentText}`;
+    document.getElementById("orderEstimatedPrice").value = calcPriceOutput.textContent;
+    document.getElementById("orderIssue").focus();
+  });
+
+  document.querySelectorAll(".select-service-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("orderDevice").value = btn.dataset.device;
+      document.getElementById("orderIssue").value = btn.dataset.issue;
+      document.getElementById("orderEstimatedPrice").value = btn.dataset.price;
+      document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // --- Tracker ---
+  async function lookupOrder(code) {
+    const resultBox = document.getElementById("trackResult");
+    const cleanCode = code.trim().toUpperCase();
+    if (!cleanCode) {
+      resultBox.className = "alert alert-danger visible";
+      resultBox.textContent = "Введіть трек-номер замовлення.";
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/orders/${encodeURIComponent(cleanCode)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        resultBox.className = "alert alert-danger visible";
+        resultBox.textContent = data.detail || "Замовлення не знайдено.";
+        return;
+      }
+
+      const currentIdx = STATUS_LIST.indexOf(data.status);
+      const stepsHtml = STATUS_LIST.map((st, idx) => {
+        let cls = "step";
+        if (idx < currentIdx) cls += " done";
+        if (idx === currentIdx) cls += " active";
+        return `<div class="${cls}">${st}</div>`;
+      }).join("");
+
+      resultBox.className = "alert alert-success visible";
+      resultBox.innerHTML = `
+        <strong>Замовлення ${data.track_code}</strong> — ${data.device_type}<br>
+        <span style="font-size:0.88rem;">Роботи: ${data.issue} (${data.estimated_price})</span>
+        <div class="status-steps">${stepsHtml}</div>
+      `;
+    } catch {
+      resultBox.className = "alert alert-danger visible";
+      resultBox.textContent = "Помилка з'єднання із сервером.";
+    }
+  }
+
+  document.getElementById("trackForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    lookupOrder(document.getElementById("trackInput").value);
+  });
+
+  document.querySelectorAll(".hint-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.getElementById("trackInput").value = chip.dataset.code;
+      lookupOrder(chip.dataset.code);
+    });
+  });
+
+  // --- Client Validation Helpers ---
+  function setFieldError(inputEl, errEl, show, message = "") {
+    if (show) {
+      inputEl.classList.add("invalid");
+      if (message) errEl.textContent = message;
+      errEl.classList.add("visible");
+    } else {
+      inputEl.classList.remove("invalid");
+      errEl.classList.remove("visible");
+    }
+  }
+
+  function isValidUaPhone(phone) {
+    const cleaned = phone.replace(/[\s\-\(\)]/g, "");
+    return /^\+?3?8?0\d{9}$/.test(cleaned);
+  }
+
+  // --- Submit Repair Order ---
+  document.getElementById("orderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById("clientName");
+    const phoneInput = document.getElementById("clientPhone");
+    const issueInput = document.getElementById("orderIssue");
+    const alertBox = document.getElementById("orderAlert");
+
+    const nameValid = nameInput.value.trim().length >= 2;
+    const phoneValid = isValidUaPhone(phoneInput.value.trim());
+    const issueValid = issueInput.value.trim().length >= 5;
+
+    setFieldError(nameInput, document.getElementById("errClientName"), !nameValid);
+    setFieldError(phoneInput, document.getElementById("errClientPhone"), !phoneValid);
+    setFieldError(issueInput, document.getElementById("errOrderIssue"), !issueValid);
+
+    if (!nameValid || !phoneValid || !issueValid) return;
+
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          client_name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          device_type: document.getElementById("orderDevice").value,
+          issue: issueInput.value.trim(),
+          estimated_price: document.getElementById("orderEstimatedPrice").value
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = Array.isArray(data.detail) ? data.detail[0].msg : (data.detail || "Помилка валідації");
+        alertBox.className = "alert alert-danger visible";
+        alertBox.textContent = msg;
+        return;
+      }
+
+      alertBox.className = "alert alert-success visible";
+      alertBox.innerHTML = `
+        Заявку успішно створено! Ваш трек-номер: <strong>${data.track_code}</strong>.
+        <button type="button" class="hint-chip" style="margin-left:8px;" onclick="document.getElementById('trackInput').value='${data.track_code}'; lookupOrder('${data.track_code}'); window.scrollTo({top:0, behavior:'smooth'});">
+          Відстежити зараз
+        </button>
+      `;
+      e.target.reset();
+      document.getElementById("orderEstimatedPrice").value = "За результатами діагностики";
+    } catch {
+      alertBox.className = "alert alert-danger visible";
+      alertBox.textContent = "Не вдалося відправити заявку. Перевірте з'єднання із сервером.";
+    }
+  });
+
+  // --- Submit B2B Form ---
+  document.getElementById("b2bForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const companyInput = document.getElementById("b2bCompany");
+    const personInput = document.getElementById("b2bPerson");
+    const contactInput = document.getElementById("b2bContact");
+    const detailsInput = document.getElementById("b2bDetails");
+    const alertBox = document.getElementById("b2bAlert");
+
+    const v1 = companyInput.value.trim().length >= 2;
+    const v2 = personInput.value.trim().length >= 2;
+    const v3 = contactInput.value.trim().length >= 5;
+    const v4 = detailsInput.value.trim().length >= 5;
+
+    setFieldError(companyInput, document.getElementById("errB2bCompany"), !v1);
+    setFieldError(personInput, document.getElementById("errB2bPerson"), !v2);
+    setFieldError(contactInput, document.getElementById("errB2bContact"), !v3);
+    setFieldError(detailsInput, document.getElementById("errB2bDetails"), !v4);
+
+    if (!v1 || !v2 || !v3 || !v4) return;
+
+    try {
+      const res = await fetch("/api/b2b", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          company_name: companyInput.value.trim(),
+          contact_person: personInput.value.trim(),
+          contact_info: contactInput.value.trim(),
+          cooperation_type: document.getElementById("b2bType").value,
+          details: detailsInput.value.trim()
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        alertBox.className = "alert alert-danger visible";
+        alertBox.textContent = "Перевірте коректність заповнення полів.";
+        return;
+      }
+
+      alertBox.className = "alert alert-success visible";
+      alertBox.textContent = data.message;
+      e.target.reset();
+    } catch {
+      alertBox.className = "alert alert-danger visible";
+      alertBox.textContent = "Помилка з'єднання із сервером.";
+    }
+  });
+
+  // --- Admin Auth & Dashboard ---
+  const loginModal = document.getElementById("loginModal");
+  const adminModal = document.getElementById("adminModal");
+
+  function getAdminToken() {
+    return sessionStorage.getItem("techfix_admin_token");
+  }
+
+  document.getElementById("openAdminBtn").addEventListener("click", () => {
+    if (getAdminToken()) {
+      openDashboard();
+    } else {
+      document.getElementById("errAdminLogin").classList.remove("visible");
+      document.getElementById("adminPasswordInput").value = "";
+      loginModal.classList.add("open");
+    }
+  });
+
+  document.getElementById("closeLoginModal").addEventListener("click", () => loginModal.classList.remove("open"));
+  document.getElementById("closeAdminModal").addEventListener("click", () => adminModal.classList.remove("open"));
+
+  document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("techfix_admin_token");
+    adminModal.classList.remove("open");
+  });
+
+  document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pwdInput = document.getElementById("adminPasswordInput");
+    const errEl = document.getElementById("errAdminLogin");
+
+    if (!pwdInput.value.trim()) {
+      setFieldError(pwdInput, errEl, true, "Введіть пароль");
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pwdInput.value })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setFieldError(pwdInput, errEl, true, data.detail || "Невірний пароль");
+        return;
+      }
+
+      setFieldError(pwdInput, errEl, false);
+      sessionStorage.setItem("techfix_admin_token", data.token);
+      loginModal.classList.remove("open");
+      openDashboard();
+    } catch {
+      setFieldError(pwdInput, errEl, true, "Помилка з'єднання із сервером");
+    }
+  });
+
+  async function openDashboard() {
+    adminModal.classList.add("open");
+    await loadAdminData();
+  }
+
+  async function loadAdminData() {
+    const token = getAdminToken();
+    if (!token) return;
+
+    const headers = { "Authorization": `Bearer ${token}` };
+
+    try {
+      const [ordersRes, b2bRes] = await Promise.all([
+        fetch("/api/admin/orders", { headers }),
+        fetch("/api/admin/b2b", { headers })
+      ]);
+
+      if (ordersRes.status === 401 || b2bRes.status === 401) {
+        sessionStorage.removeItem("techfix_admin_token");
+        adminModal.classList.remove("open");
+        loginModal.classList.add("open");
+        return;
+      }
+
+      const orders = await ordersRes.json();
+      const b2bList = await b2bRes.json();
+
+      const ordersBody = document.getElementById("adminOrdersBody");
+      ordersBody.innerHTML = orders.map(o => {
+        const options = STATUS_LIST.map(st =>
+          `<option value="${st}" ${st === o.status ? "selected" : ""}>${st}</option>`
+        ).join("");
+        return `
+          <tr>
+            <td><strong>${o.track_code}</strong></td>
+            <td>${o.client_name}<br><small style="color:var(--muted)">${o.phone}</small></td>
+            <td><strong>${o.device_type}</strong>: ${o.issue}</td>
+            <td>${o.estimated_price}</td>
+            <td>
+              <select aria-label="Статус для ${o.track_code}" onchange="updateOrderStatus('${o.track_code}', this.value)">
+                ${options}
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger" onclick="deleteOrder('${o.track_code}')">Видалити</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const b2bBody = document.getElementById("adminB2bBody");
+      b2bBody.innerHTML = b2bList.length ? b2bList.map(b => `
+        <tr>
+          <td><strong>${b.company_name}</strong></td>
+          <td>${b.contact_person}</td>
+          <td>${b.contact_info}</td>
+          <td>${b.cooperation_type}</td>
+          <td>${b.details}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">Поки немає B2B-запитів</td></tr>`;
+    } catch {
+      alert("Не вдалося завантажити дані з сервера.");
+    }
+  }
+
+  window.updateOrderStatus = async function(trackCode, newStatus) {
+    const token = getAdminToken();
+    await fetch(`/api/admin/orders/${encodeURIComponent(trackCode)}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({ status: newStatus })
+    });
+  };
+
+  window.deleteOrder = async function(trackCode) {
+    if (!confirm(`Видалити замовлення ${trackCode}?`)) return;
+    const token = getAdminToken();
+    await fetch(`/api/admin/orders/${encodeURIComponent(trackCode)}`, {
+      method: "DELETE",
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    loadAdminData();
+  };
+
+  document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminData);
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("ordersTab").style.display = btn.dataset.tab === "ordersTab" ? "block" : "none";
+      document.getElementById("b2bTab").style.display = btn.dataset.tab === "b2bTab" ? "block" : "none";
+    });
+  });
+</script>
+
+</body>
+</html>

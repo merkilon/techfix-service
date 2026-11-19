@@ -34,7 +34,7 @@ body {
 .container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 /* Header */
@@ -736,30 +736,48 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .nav-bar {
-    padding: 10px 0;
-    gap: 10px;
+  .container {
+    padding: 0 18px;
   }
+
+  .nav-bar {
+    padding: 12px 0;
+    gap: 12px;
+  }
+
   .logo {
     order: 1;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
+    gap: 8px;
   }
+
+  .logo-tag {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+  }
+
   #openAdminBtn {
     order: 2;
     margin-left: auto;
-    padding: 6px 10px;
+    padding: 7px 12px;
     font-size: 0.8rem;
   }
+
   nav {
     order: 3;
     width: 100%;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding-top: 8px;
+    gap: 12px;
+    padding: 10px 4px 2px;
+    margin-top: 2px;
     border-top: 1px solid var(--border);
   }
+
   nav a {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   .modal { padding: 16px; }

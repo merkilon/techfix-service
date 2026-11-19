@@ -19,7 +19,7 @@ DATABASE_URL = os.getenv("postgresql://postgres.yyayhpivioofiwjvvoek:[G0ldenAge2
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin2026")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "T3KmkmST")
 SECRET_KEY = os.getenv("SECRET_KEY", f"techfix-secret-{ADMIN_PASSWORD}")
 
 if DATABASE_URL.startswith("sqlite"):

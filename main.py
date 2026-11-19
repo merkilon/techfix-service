@@ -155,7 +155,7 @@ class OrderCreate(BaseModel):
     def validate_ua_phone(cls, v: str) -> str:
         cleaned = re.sub(r"[\s\-\(\)]", "", v.strip())
         if not re.match(r"^\+?3?8?0\d{9}$", cleaned):
-            raise ValueError("Введіть коректний номер телефону (формат +380XXXXXXXXX або 0XXXXXXXXX)")
+            raise ValueError("Введіть блять коректний номер телефону (формат +380XXXXXXXXX або 0XXXXXXXXX)")
         if cleaned.startswith("0"):
             cleaned = "+38" + cleaned
         elif cleaned.startswith("380"):

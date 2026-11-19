@@ -460,7 +460,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 200;
     }
 
@@ -476,7 +476,7 @@
     .modal {
       background: var(--surface);
       border-radius: var(--radius);
-      max-width: 1020px;
+      max-width: 1040px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -496,6 +496,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 18px;
@@ -521,6 +523,10 @@
     th {
       background: var(--bg);
       font-weight: 700;
+    }
+
+    .status-select {
+      min-width: 165px;
     }
 
     .admin-comment-preview {
@@ -575,6 +581,66 @@
       }
       .hero h1 {
         font-size: 1.8rem;
+      }
+    }
+
+    /* Mobile-friendly stacked cards for Admin Tables */
+    @media (max-width: 768px) {
+      .modal {
+        padding: 16px;
+      }
+
+      .admin-table thead {
+        display: none;
+      }
+
+      .admin-table,
+      .admin-table tbody,
+      .admin-table tr,
+      .admin-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .admin-table tr {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 14px;
+      }
+
+      .admin-table td {
+        border-bottom: 1px solid var(--border);
+        padding: 8px 0;
+      }
+
+      .admin-table td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .admin-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .status-select {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .action-btns {
+        width: 100%;
+      }
+
+      .action-btns .btn {
+        flex: 1;
       }
     }
   </style>
@@ -711,6 +777,7 @@
             <option value="ПК / Робоча станція" data-mult="1.1">ПК / Робоча станція</option>
             <option value="Смартфон / Планшет" data-mult="0.9">Смартфон / Планшет</option>
             <option value="Мережеве обладнання" data-mult="1.3">Мережеве обладнання</option>
+            <option value="Інша техніка" data-mult="1">Інша техніка</option>
           </select>
         </div>
 
@@ -775,6 +842,7 @@
               <option value="Смартфон / Планшет">Смартфон / Планшет</option>
               <option value="Мережеве обладнання">Мережеве обладнання</option>
               <option value="Накопичувач даних">Накопичувач даних</option>
+              <option value="Інша техніка">Інша техніка</option>
             </select>
           </div>
 
@@ -883,9 +951,9 @@
     <div class="modal-header">
       <h3 id="adminModalTitle">Панель керування сервісного центру</h3>
       <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn-outline" id="refreshAdminBtn" style="padding: 6px 12px;">↻ Оновити</button>
+        <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">↻ Оновити</button>
         <button type="button" class="btn btn-danger btn-sm" id="logoutAdminBtn">Вийти</button>
-        <button type="button" class="btn btn-outline" id="closeAdminModal" style="padding: 6px 12px;">✕</button>
+        <button type="button" class="btn btn-outline btn-sm" id="closeAdminModal">✕</button>
       </div>
     </div>
 
@@ -895,7 +963,7 @@
     </div>
 
     <div id="ordersTab" class="table-wrap">
-      <table>
+      <table class="admin-table">
         <thead>
           <tr>
             <th>Код</th>
@@ -911,7 +979,7 @@
     </div>
 
     <div id="b2bTab" class="table-wrap" style="display: none;">
-      <table>
+      <table class="admin-table">
         <thead>
           <tr>
             <th>Організація</th>
@@ -1320,19 +1388,19 @@
           : "";
         return `
           <tr>
-            <td><strong>${escapeHtml(o.track_code)}</strong></td>
-            <td>${escapeHtml(o.client_name)}<br><small style="color:var(--muted)">${escapeHtml(o.phone)}</small></td>
-            <td>
+            <td data-label="Код замовлення"><strong>${escapeHtml(o.track_code)}</strong></td>
+            <td data-label="Клієнт / Телефон">${escapeHtml(o.client_name)}<br><small style="color:var(--muted)">${escapeHtml(o.phone)}</small></td>
+            <td data-label="Пристрій та роботи">
               <strong>${escapeHtml(o.device_type)}</strong>: ${escapeHtml(o.issue)}
               ${commentBadge}
             </td>
-            <td><strong>${escapeHtml(o.estimated_price)}</strong></td>
-            <td>
-              <select aria-label="Статус для ${escapeHtml(o.track_code)}" onchange="updateOrderStatus('${escapeHtml(o.track_code)}', this.value)">
+            <td data-label="Сума"><strong>${escapeHtml(o.estimated_price)}</strong></td>
+            <td data-label="Статус">
+              <select class="status-select" aria-label="Статус для ${escapeHtml(o.track_code)}" onchange="updateOrderStatus('${escapeHtml(o.track_code)}', this.value)">
                 ${options}
               </select>
             </td>
-            <td>
+            <td data-label="Дії">
               <div class="action-btns">
                 <button type="button" class="btn btn-outline btn-sm" onclick="openEditOrder('${escapeHtml(o.track_code)}')">✏️ Редагувати</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeHtml(o.track_code)}')">Видалити</button>
@@ -1345,11 +1413,11 @@
       const b2bBody = document.getElementById("adminB2bBody");
       b2bBody.innerHTML = b2bList.length ? b2bList.map(b => `
         <tr>
-          <td><strong>${escapeHtml(b.company_name)}</strong></td>
-          <td>${escapeHtml(b.contact_person)}</td>
-          <td>${escapeHtml(b.contact_info)}</td>
-          <td>${escapeHtml(b.cooperation_type)}</td>
-          <td>${escapeHtml(b.details)}</td>
+          <td data-label="Організація"><strong>${escapeHtml(b.company_name)}</strong></td>
+          <td data-label="Контактна особа">${escapeHtml(b.contact_person)}</td>
+          <td data-label="Зв'язок">${escapeHtml(b.contact_info)}</td>
+          <td data-label="Напрям">${escapeHtml(b.cooperation_type)}</td>
+          <td data-label="Деталі">${escapeHtml(b.details)}</td>
         </tr>
       `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">Поки немає B2B-запитів</td></tr>`;
     } catch {

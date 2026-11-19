@@ -14,12 +14,11 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import Column, DateTime, Integer, String, create_engine, inspect, text
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
-# --- Конфигурация БД и безопасности ---
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./techfix.db")
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "T3KmkmST")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin2026")
 SECRET_KEY = os.getenv("SECRET_KEY", f"techfix-secret-{ADMIN_PASSWORD}")
 
 if DATABASE_URL.startswith("sqlite"):
@@ -38,7 +37,6 @@ ALLOWED_STATUSES = [
 ]
 
 
-# --- Модели таблиц БД ---
 class OrderModel(Base):
     __tablename__ = "orders"
 
@@ -134,7 +132,6 @@ def seed_initial_data():
 seed_initial_data()
 
 
-# --- Pydantic-схемы (Серверная валидация) ---
 class OrderCreate(BaseModel):
     client_name: str = Field(..., min_length=2, max_length=100)
     phone: str = Field(..., min_length=10, max_length=25)
@@ -155,7 +152,7 @@ class OrderCreate(BaseModel):
     def validate_ua_phone(cls, v: str) -> str:
         cleaned = re.sub(r"[\s\-\(\)]", "", v.strip())
         if not re.match(r"^\+?3?8?0\d{9}$", cleaned):
-            raise ValueError("Введіть блять коректний номер телефону (формат +380XXXXXXXXX або 0XXXXXXXXX)")
+            raise ValueError("Введіть коректний номер телефону (формат +380XXXXXXXXX або 0XXXXXXXXX)")
         if cleaned.startswith("0"):
             cleaned = "+38" + cleaned
         elif cleaned.startswith("380"):
@@ -201,7 +198,7 @@ class B2BCreate(BaseModel):
     cooperation_type: str = Field(..., min_length=2, max_length=100)
     details: str = Field(..., min_length=5, max_length=600)
 
-    @field_validator("company_name", "contact_person", "contact_info", "cooperation_type", "details")
+    @field_validator("company_name", "contact_person", "cooperation_type", "details")
     @classmethod
     def not_blank(cls, v: str) -> str:
         cleaned = v.strip()
@@ -209,14 +206,31 @@ class B2BCreate(BaseModel):
             raise ValueError("Поле не може бути порожнім")
         return cleaned
 
+    @field_validator("contact_info")
+    @classmethod
+    def validate_contact_info(cls, v: str) -> str:
+        cleaned = v.strip()
+        email_pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        phone_cleaned = re.sub(r"[\s\-\(\)]", "", cleaned)
+        phone_pattern = r"^\+?3?8?0\d{9}$"
+
+        if re.match(email_pattern, cleaned):
+            return cleaned.lower()
+        if re.match(phone_pattern, phone_cleaned):
+            if phone_cleaned.startswith("0"):
+                return "+38" + phone_cleaned
+            if phone_cleaned.startswith("380"):
+                return "+" + phone_cleaned
+            return phone_cleaned
+        raise ValueError("Введіть коректний Email або номер телефону (0XXXXXXXXX)")
+
 
 class AdminLoginRequest(BaseModel):
     password: str = Field(..., min_length=1)
 
 
-# --- Токены авторизации администратора ---
 def create_admin_token() -> str:
-    expires = str(int(time.time()) + 60 * 60 * 12)  # 12 часов
+    expires = str(int(time.time()) + 60 * 60 * 12)
     signature = hmac.new(SECRET_KEY.encode(), expires.encode(), hashlib.sha256).hexdigest()
     return f"{expires}.{signature}"
 
@@ -238,8 +252,7 @@ def verify_admin_token(authorization: Optional[str] = Header(default=None)):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Недійсний токен доступу")
 
 
-# --- Приложение FastAPI ---
-app = FastAPI(title="TechFix Service Center API", version="1.1.0")
+app = FastAPI(title="TechFix Service Center API", version="1.2.0")
 
 if os.path.isdir("static"):
     app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -255,7 +268,6 @@ def health_check():
     return {"status": "ok", "db": "postgresql" if not DATABASE_URL.startswith("sqlite") else "sqlite"}
 
 
-# --- Публичные эндпоинты ---
 @app.post("/api/orders", status_code=status.HTTP_201_CREATED)
 def create_order(payload: OrderCreate, db: Session = Depends(get_db)):
     new_order = OrderModel(
@@ -319,7 +331,6 @@ def create_b2b_request(payload: B2BCreate, db: Session = Depends(get_db)):
     return {"id": item.id, "message": "Запит на співпрацю успішно зареєстровано"}
 
 
-# --- Защищенные эндпоинты администратора ---
 @app.post("/api/admin/login")
 def admin_login(payload: AdminLoginRequest):
     if not secrets.compare_digest(payload.password, ADMIN_PASSWORD):
@@ -400,3 +411,13 @@ def admin_list_b2b(db: Session = Depends(get_db)):
         }
         for b in items
     ]
+
+
+@app.delete("/api/admin/b2b/{b2b_id}", dependencies=[Depends(verify_admin_token)])
+def admin_delete_b2b(b2b_id: int, db: Session = Depends(get_db)):
+    item = db.query(B2BRequestModel).filter(B2BRequestModel.id == b2b_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="B2B-запит не знайдено")
+    db.delete(item)
+    db.commit()
+    return {"deleted": b2b_id}

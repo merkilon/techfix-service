@@ -11,15 +11,15 @@ from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import Column, DateTime, Integer, String, create_engine
+from sqlalchemy import Column, DateTime, Integer, String, create_engine, inspect, text
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 # --- Конфигурация БД и безопасности ---
-DATABASE_URL = os.getenv("postgresql://postgres.yyayhpivioofiwjvvoek:[G0ldenAge2020T3]@aws-0-eu-west-1.pooler.supabase.com:5432/postgres", "sqlite:///./techfix.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./techfix.db")
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "T3KmkmST")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin2026")
 SECRET_KEY = os.getenv("SECRET_KEY", f"techfix-secret-{ADMIN_PASSWORD}")
 
 if DATABASE_URL.startswith("sqlite"):
@@ -48,8 +48,9 @@ class OrderModel(Base):
     phone = Column(String(25), nullable=False)
     device_type = Column(String(80), nullable=False)
     issue = Column(String(500), nullable=False)
-    estimated_price = Column(String(50), default="За результатами діагностики")
+    estimated_price = Column(String(80), default="За результатами діагностики")
     status = Column(String(50), default="Прийнято в роботу", nullable=False)
+    admin_comment = Column(String(600), default="", nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
 
@@ -66,6 +67,18 @@ class B2BRequestModel(Base):
 
 
 Base.metadata.create_all(bind=engine)
+
+
+def ensure_schema():
+    inspector = inspect(engine)
+    if "orders" in inspector.get_table_names():
+        columns = [col["name"] for col in inspector.get_columns("orders")]
+        if "admin_comment" not in columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE orders ADD COLUMN admin_comment VARCHAR(600) DEFAULT ''"))
+
+
+ensure_schema()
 
 
 def get_db():
@@ -86,9 +99,10 @@ def seed_initial_data():
                     client_name="Олександр Коваленко",
                     phone="+380671112233",
                     device_type="Ноутбук",
-                    issue="Заміна термопасти, чистка системи охолодження та заміна кулера",
+                    issue="Заміна термопасти Arctic MX-4, чистка системи охолодження та заміна кулера",
                     estimated_price="950 грн",
                     status="Готово до видачі",
+                    admin_comment="Система охолодження очищена, температура під навантаженням знизилась на 18°C. Можна забирати.",
                 ),
                 OrderModel(
                     track_code="TF-102",
@@ -98,6 +112,7 @@ def seed_initial_data():
                     issue="Налаштування маршрутизатора MikroTik, DHCP та резервного каналу",
                     estimated_price="1200 грн",
                     status="В ремонті",
+                    admin_comment="Конфігурацію збережено, тестуємо автоматичне перемикання каналів.",
                 ),
                 OrderModel(
                     track_code="TF-103",
@@ -107,6 +122,7 @@ def seed_initial_data():
                     issue="Не вмикається після стрибка напруги, перевірка блоку живлення",
                     estimated_price="від 600 грн",
                     status="Діагностика",
+                    admin_comment="Перевіряємо ланцюги живлення материнської плати та БЖ.",
                 ),
             ]
             db.add_all(demo_orders)
@@ -124,7 +140,7 @@ class OrderCreate(BaseModel):
     phone: str = Field(..., min_length=10, max_length=25)
     device_type: str = Field(..., min_length=2, max_length=80)
     issue: str = Field(..., min_length=5, max_length=500)
-    estimated_price: Optional[str] = Field(default="За результатами діагностики", max_length=50)
+    estimated_price: Optional[str] = Field(default="За результатами діагностики", max_length=80)
 
     @field_validator("client_name", "device_type", "issue")
     @classmethod
@@ -147,14 +163,34 @@ class OrderCreate(BaseModel):
         return cleaned
 
 
-class OrderStatusUpdate(BaseModel):
-    status: str
+class OrderUpdate(BaseModel):
+    status: Optional[str] = None
+    issue: Optional[str] = Field(default=None, min_length=3, max_length=500)
+    estimated_price: Optional[str] = Field(default=None, min_length=1, max_length=80)
+    admin_comment: Optional[str] = Field(default=None, max_length=600)
 
     @field_validator("status")
     @classmethod
-    def validate_status(cls, v: str) -> str:
-        if v not in ALLOWED_STATUSES:
+    def validate_status(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and v not in ALLOWED_STATUSES:
             raise ValueError("Неприпустимий статус замовлення")
+        return v
+
+    @field_validator("issue", "estimated_price")
+    @classmethod
+    def not_blank_optional(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            cleaned = v.strip()
+            if not cleaned:
+                raise ValueError("Поле не може бути порожнім")
+            return cleaned
+        return v
+
+    @field_validator("admin_comment")
+    @classmethod
+    def clean_comment(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            return v.strip()
         return v
 
 
@@ -203,7 +239,7 @@ def verify_admin_token(authorization: Optional[str] = Header(default=None)):
 
 
 # --- Приложение FastAPI ---
-app = FastAPI(title="TechFix Service Center API", version="1.0.0")
+app = FastAPI(title="TechFix Service Center API", version="1.1.0")
 
 if os.path.isdir("static"):
     app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -230,6 +266,7 @@ def create_order(payload: OrderCreate, db: Session = Depends(get_db)):
         issue=payload.issue,
         estimated_price=payload.estimated_price or "За результатами діагностики",
         status="Прийнято в роботу",
+        admin_comment="",
     )
     db.add(new_order)
     db.flush()
@@ -244,6 +281,7 @@ def create_order(payload: OrderCreate, db: Session = Depends(get_db)):
         "issue": new_order.issue,
         "estimated_price": new_order.estimated_price,
         "status": new_order.status,
+        "admin_comment": new_order.admin_comment or "",
         "created_at": new_order.created_at.isoformat(),
     }
 
@@ -261,6 +299,7 @@ def get_order_by_track(track_code: str, db: Session = Depends(get_db)):
         "issue": order.issue,
         "estimated_price": order.estimated_price,
         "status": order.status,
+        "admin_comment": order.admin_comment or "",
         "created_at": order.created_at.isoformat(),
     }
 
@@ -301,6 +340,7 @@ def admin_list_orders(db: Session = Depends(get_db)):
             "issue": o.issue,
             "estimated_price": o.estimated_price,
             "status": o.status,
+            "admin_comment": o.admin_comment or "",
             "created_at": o.created_at.isoformat(),
         }
         for o in orders
@@ -308,14 +348,30 @@ def admin_list_orders(db: Session = Depends(get_db)):
 
 
 @app.patch("/api/admin/orders/{track_code}", dependencies=[Depends(verify_admin_token)])
-def admin_update_order(track_code: str, payload: OrderStatusUpdate, db: Session = Depends(get_db)):
+def admin_update_order(track_code: str, payload: OrderUpdate, db: Session = Depends(get_db)):
     normalized = track_code.strip().upper()
     order = db.query(OrderModel).filter(OrderModel.track_code == normalized).first()
     if not order:
         raise HTTPException(status_code=404, detail="Замовлення не знайдено")
-    order.status = payload.status
+
+    if payload.status is not None:
+        order.status = payload.status
+    if payload.issue is not None:
+        order.issue = payload.issue
+    if payload.estimated_price is not None:
+        order.estimated_price = payload.estimated_price
+    if payload.admin_comment is not None:
+        order.admin_comment = payload.admin_comment
+
     db.commit()
-    return {"track_code": order.track_code, "status": order.status}
+    db.refresh(order)
+    return {
+        "track_code": order.track_code,
+        "status": order.status,
+        "issue": order.issue,
+        "estimated_price": order.estimated_price,
+        "admin_comment": order.admin_comment or "",
+    }
 
 
 @app.delete("/api/admin/orders/{track_code}", dependencies=[Depends(verify_admin_token)])

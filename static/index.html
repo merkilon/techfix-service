@@ -101,7 +101,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       padding: 10px 18px;
       border-radius: 8px;
       border: none;
@@ -110,6 +110,11 @@
       cursor: pointer;
       transition: all 0.2s;
       text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
 
     .btn-primary {
@@ -145,8 +150,10 @@
     .btn-danger {
       background: var(--danger-bg);
       color: var(--danger);
-      padding: 6px 12px;
-      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
     }
 
     /* Hero & Tracker */
@@ -426,6 +433,16 @@
       color: var(--success);
     }
 
+    .master-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
     /* B2B Section */
     .b2b-box {
       background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
@@ -451,10 +468,15 @@
       display: flex;
     }
 
+    .modal-backdrop.top-layer {
+      z-index: 260;
+      background: rgba(15, 23, 42, 0.75);
+    }
+
     .modal {
       background: var(--surface);
       border-radius: var(--radius);
-      max-width: 920px;
+      max-width: 1020px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -464,6 +486,10 @@
 
     .modal-sm {
       max-width: 420px;
+    }
+
+    .modal-md {
+      max-width: 540px;
     }
 
     .modal-header {
@@ -489,11 +515,28 @@
       text-align: left;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
 
     th {
       background: var(--bg);
       font-weight: 700;
+    }
+
+    .admin-comment-preview {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .tabs {
@@ -841,7 +884,7 @@
       <h3 id="adminModalTitle">Панель керування сервісного центру</h3>
       <div style="display: flex; gap: 8px;">
         <button type="button" class="btn btn-outline" id="refreshAdminBtn" style="padding: 6px 12px;">↻ Оновити</button>
-        <button type="button" class="btn btn-danger" id="logoutAdminBtn">Вийти</button>
+        <button type="button" class="btn btn-danger btn-sm" id="logoutAdminBtn">Вийти</button>
         <button type="button" class="btn btn-outline" id="closeAdminModal" style="padding: 6px 12px;">✕</button>
       </div>
     </div>
@@ -857,10 +900,10 @@
           <tr>
             <th>Код</th>
             <th>Клієнт / Телефон</th>
-            <th>Пристрій та проблема</th>
-            <th>Оцінка</th>
+            <th>Пристрій та роботи</th>
+            <th>Сума</th>
             <th>Статус</th>
-            <th>Дія</th>
+            <th>Дії</th>
           </tr>
         </thead>
         <tbody id="adminOrdersBody"></tbody>
@@ -884,6 +927,51 @@
   </div>
 </div>
 
+<!-- Edit Order Modal (Admin) -->
+<div class="modal-backdrop top-layer" id="editOrderModal" aria-hidden="true">
+  <div class="modal modal-md" role="dialog" aria-labelledby="editModalTitle">
+    <div class="modal-header">
+      <h3 id="editModalTitle">Редагування замовлення <span id="editTrackLabel"></span></h3>
+      <button type="button" class="btn btn-outline" id="closeEditModal" style="padding: 4px 10px;">✕</button>
+    </div>
+    <form id="editOrderForm" novalidate>
+      <input type="hidden" id="editTrackCode">
+
+      <div class="form-group">
+        <label for="editOrderStatus">Статус виконання</label>
+        <select id="editOrderStatus">
+          <option value="Прийнято в роботу">Прийнято в роботу</option>
+          <option value="Діагностика">Діагностика</option>
+          <option value="В ремонті">В ремонті</option>
+          <option value="Готово до видачі">Готово до видачі</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="editOrderIssue">Підсумковий перелік робіт / несправність *</label>
+        <textarea id="editOrderIssue" rows="3" required></textarea>
+        <div class="error-msg" id="errEditIssue">Опис робіт не може бути порожнім (мінімум 3 символи)</div>
+      </div>
+
+      <div class="form-group">
+        <label for="editOrderPrice">Підсумкова сума до сплати *</label>
+        <input type="text" id="editOrderPrice" placeholder="Наприклад: 1450 грн" required>
+        <div class="error-msg" id="errEditPrice">Вкажіть вартість робіт</div>
+      </div>
+
+      <div class="form-group">
+        <label for="editOrderComment">Коментар майстра (відображається клієнту в трекері)</label>
+        <textarea id="editOrderComment" rows="3" placeholder="Результати діагностики, рекомендації або інформація про готовність..."></textarea>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" id="cancelEditBtn">Скасувати</button>
+        <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
   const STATUS_LIST = [
     "Прийнято в роботу",
@@ -891,6 +979,18 @@
     "В ремонті",
     "Готово до видачі"
   ];
+
+  let cachedAdminOrders = [];
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   // --- Calculator ---
   const calcDevice = document.getElementById("calcDevice");
@@ -956,13 +1056,19 @@
         let cls = "step";
         if (idx < currentIdx) cls += " done";
         if (idx === currentIdx) cls += " active";
-        return `<div class="${cls}">${st}</div>`;
+        return `<div class="${cls}">${escapeHtml(st)}</div>`;
       }).join("");
+
+      const commentHtml = data.admin_comment
+        ? `<div class="master-note"><strong>Коментар майстра:</strong> ${escapeHtml(data.admin_comment)}</div>`
+        : "";
 
       resultBox.className = "alert alert-success visible";
       resultBox.innerHTML = `
-        <strong>Замовлення ${data.track_code}</strong> — ${data.device_type}<br>
-        <span style="font-size:0.88rem;">Роботи: ${data.issue} (${data.estimated_price})</span>
+        <strong>Замовлення ${escapeHtml(data.track_code)}</strong> — ${escapeHtml(data.device_type)}<br>
+        <span style="font-size:0.88rem;">Роботи: ${escapeHtml(data.issue)}</span><br>
+        <span style="font-size:0.88rem;">Вартість: <strong>${escapeHtml(data.estimated_price)}</strong></span>
+        ${commentHtml}
         <div class="status-steps">${stepsHtml}</div>
       `;
     } catch {
@@ -995,7 +1101,6 @@
     }
   }
 
-  // Автоочистка префикса +38 / 38 при вставке полного номера
   const clientPhoneInput = document.getElementById("clientPhone");
   clientPhoneInput.addEventListener("input", () => {
     let val = clientPhoneInput.value.replace(/[\s\-\(\)]/g, "");
@@ -1054,8 +1159,8 @@
 
       alertBox.className = "alert alert-success visible";
       alertBox.innerHTML = `
-        Заявку успішно створено! Ваш трек-номер: <strong>${data.track_code}</strong>.
-        <button type="button" class="hint-chip" style="margin-left:8px;" onclick="document.getElementById('trackInput').value='${data.track_code}'; lookupOrder('${data.track_code}'); window.scrollTo({top:0, behavior:'smooth'});">
+        Заявку успішно створено! Ваш трек-номер: <strong>${escapeHtml(data.track_code)}</strong>.
+        <button type="button" class="hint-chip" style="margin-left:8px;" onclick="document.getElementById('trackInput').value='${escapeHtml(data.track_code)}'; lookupOrder('${escapeHtml(data.track_code)}'); window.scrollTo({top:0, behavior:'smooth'});">
           Відстежити зараз
         </button>
       `;
@@ -1120,6 +1225,7 @@
   // --- Admin Auth & Dashboard ---
   const loginModal = document.getElementById("loginModal");
   const adminModal = document.getElementById("adminModal");
+  const editOrderModal = document.getElementById("editOrderModal");
 
   function getAdminToken() {
     return sessionStorage.getItem("techfix_admin_token");
@@ -1137,6 +1243,8 @@
 
   document.getElementById("closeLoginModal").addEventListener("click", () => loginModal.classList.remove("open"));
   document.getElementById("closeAdminModal").addEventListener("click", () => adminModal.classList.remove("open"));
+  document.getElementById("closeEditModal").addEventListener("click", () => editOrderModal.classList.remove("open"));
+  document.getElementById("cancelEditBtn").addEventListener("click", () => editOrderModal.classList.remove("open"));
 
   document.getElementById("logoutAdminBtn").addEventListener("click", () => {
     sessionStorage.removeItem("techfix_admin_token");
@@ -1199,27 +1307,36 @@
         return;
       }
 
-      const orders = await ordersRes.json();
+      cachedAdminOrders = await ordersRes.json();
       const b2bList = await b2bRes.json();
 
       const ordersBody = document.getElementById("adminOrdersBody");
-      ordersBody.innerHTML = orders.map(o => {
+      ordersBody.innerHTML = cachedAdminOrders.map(o => {
         const options = STATUS_LIST.map(st =>
-          `<option value="${st}" ${st === o.status ? "selected" : ""}>${st}</option>`
+          `<option value="${escapeHtml(st)}" ${st === o.status ? "selected" : ""}>${escapeHtml(st)}</option>`
         ).join("");
+        const commentBadge = o.admin_comment
+          ? `<div><span class="admin-comment-preview">💬 ${escapeHtml(o.admin_comment)}</span></div>`
+          : "";
         return `
           <tr>
-            <td><strong>${o.track_code}</strong></td>
-            <td>${o.client_name}<br><small style="color:var(--muted)">${o.phone}</small></td>
-            <td><strong>${o.device_type}</strong>: ${o.issue}</td>
-            <td>${o.estimated_price}</td>
+            <td><strong>${escapeHtml(o.track_code)}</strong></td>
+            <td>${escapeHtml(o.client_name)}<br><small style="color:var(--muted)">${escapeHtml(o.phone)}</small></td>
             <td>
-              <select aria-label="Статус для ${o.track_code}" onchange="updateOrderStatus('${o.track_code}', this.value)">
+              <strong>${escapeHtml(o.device_type)}</strong>: ${escapeHtml(o.issue)}
+              ${commentBadge}
+            </td>
+            <td><strong>${escapeHtml(o.estimated_price)}</strong></td>
+            <td>
+              <select aria-label="Статус для ${escapeHtml(o.track_code)}" onchange="updateOrderStatus('${escapeHtml(o.track_code)}', this.value)">
                 ${options}
               </select>
             </td>
             <td>
-              <button type="button" class="btn btn-danger" onclick="deleteOrder('${o.track_code}')">Видалити</button>
+              <div class="action-btns">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openEditOrder('${escapeHtml(o.track_code)}')">✏️ Редагувати</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeHtml(o.track_code)}')">Видалити</button>
+              </div>
             </td>
           </tr>
         `;
@@ -1228,17 +1345,85 @@
       const b2bBody = document.getElementById("adminB2bBody");
       b2bBody.innerHTML = b2bList.length ? b2bList.map(b => `
         <tr>
-          <td><strong>${b.company_name}</strong></td>
-          <td>${b.contact_person}</td>
-          <td>${b.contact_info}</td>
-          <td>${b.cooperation_type}</td>
-          <td>${b.details}</td>
+          <td><strong>${escapeHtml(b.company_name)}</strong></td>
+          <td>${escapeHtml(b.contact_person)}</td>
+          <td>${escapeHtml(b.contact_info)}</td>
+          <td>${escapeHtml(b.cooperation_type)}</td>
+          <td>${escapeHtml(b.details)}</td>
         </tr>
       `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">Поки немає B2B-запитів</td></tr>`;
     } catch {
       alert("Не вдалося завантажити дані з сервера.");
     }
   }
+
+  window.openEditOrder = function(trackCode) {
+    const order = cachedAdminOrders.find(item => item.track_code === trackCode);
+    if (!order) return;
+
+    document.getElementById("editTrackCode").value = order.track_code;
+    document.getElementById("editTrackLabel").textContent = order.track_code;
+    document.getElementById("editOrderStatus").value = order.status;
+    document.getElementById("editOrderIssue").value = order.issue;
+    document.getElementById("editOrderPrice").value = order.estimated_price;
+    document.getElementById("editOrderComment").value = order.admin_comment || "";
+
+    setFieldError(document.getElementById("editOrderIssue"), document.getElementById("errEditIssue"), false);
+    setFieldError(document.getElementById("editOrderPrice"), document.getElementById("errEditPrice"), false);
+
+    editOrderModal.classList.add("open");
+  };
+
+  document.getElementById("editOrderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const trackCode = document.getElementById("editTrackCode").value;
+    const statusVal = document.getElementById("editOrderStatus").value;
+    const issueInput = document.getElementById("editOrderIssue");
+    const priceInput = document.getElementById("editOrderPrice");
+    const commentInput = document.getElementById("editOrderComment");
+
+    const issueOk = issueInput.value.trim().length >= 3;
+    const priceOk = priceInput.value.trim().length >= 1;
+
+    setFieldError(issueInput, document.getElementById("errEditIssue"), !issueOk);
+    setFieldError(priceInput, document.getElementById("errEditPrice"), !priceOk);
+    if (!issueOk || !priceOk) return;
+
+    const token = getAdminToken();
+    try {
+      const res = await fetch(`/api/admin/orders/${encodeURIComponent(trackCode)}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          status: statusVal,
+          issue: issueInput.value.trim(),
+          estimated_price: priceInput.value.trim(),
+          admin_comment: commentInput.value.trim()
+        })
+      });
+
+      if (res.status === 401) {
+        sessionStorage.removeItem("techfix_admin_token");
+        editOrderModal.classList.remove("open");
+        adminModal.classList.remove("open");
+        loginModal.classList.add("open");
+        return;
+      }
+
+      if (!res.ok) {
+        alert("Не вдалося зберегти зміни. Перевірте введені дані.");
+        return;
+      }
+
+      editOrderModal.classList.remove("open");
+      await loadAdminData();
+    } catch {
+      alert("Помилка з'єднання із сервером.");
+    }
+  });
 
   window.updateOrderStatus = async function(trackCode, newStatus) {
     const token = getAdminToken();
@@ -1250,6 +1435,8 @@
       },
       body: JSON.stringify({ status: newStatus })
     });
+    const order = cachedAdminOrders.find(item => item.track_code === trackCode);
+    if (order) order.status = newStatus;
   };
 
   window.deleteOrder = async function(trackCode) {

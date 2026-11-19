@@ -3,268 +3,346 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechFix — Сервісний центр ремонту техніки та IT-підтримки</title>
+  <title>TechFix — Сервісний центр ремонту техніки та мережевої інфраструктури</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f5f5f2;
       --surface: #ffffff;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --dark: #0f172a;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #15803d;
+      --surface-alt: #fafaf8;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --ink: #18181b;
+      --text: #27272a;
+      --muted: #636369;
+      --border: #dcdcd6;
+      --border-strong: #c4c4bc;
+      --success: #166534;
       --success-bg: #dcfce7;
       --danger: #b91c1c;
       --danger-bg: #fee2e2;
-      --radius: 12px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 8px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* Header */
     header {
-      background: var(--dark);
-      color: #fff;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
     }
 
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 13px 0;
       gap: 16px;
       flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .logo span {
-      background: var(--primary);
-      padding: 2px 8px;
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--ink);
+      color: #fff;
       border-radius: 6px;
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .logo-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
     nav a {
-      color: #cbd5e1;
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.2s;
+      transition: color 0.15s;
     }
 
-    nav a:hover {
-      color: #fff;
-    }
+    nav a:hover { color: var(--ink); }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.95rem;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
       text-decoration: none;
     }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
     }
 
+    .btn-dark:hover { background: #27272a; }
+
     .btn-outline {
-      background: transparent;
-      border: 1.5px solid var(--border);
-      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
     }
 
     .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-admin {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-admin:hover {
-      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--ink);
+      background: var(--surface-alt);
     }
 
     .btn-danger {
       background: var(--danger-bg);
       color: var(--danger);
+      border-color: #fecaca;
     }
 
-    .btn-danger:hover {
-      background: #fecaca;
+    .btn-danger:hover { background: #fecaca; }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     /* Hero & Tracker */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 56px 0;
+      padding: 44px 0 48px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 32px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
       align-items: center;
     }
 
-    .hero h1 {
-      font-size: 2.3rem;
-      line-height: 1.2;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 99px;
       margin-bottom: 16px;
     }
 
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
     .hero p {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .tracker-card {
       background: var(--surface);
-      color: var(--text);
-      padding: 24px;
+      border: 1px solid var(--border-strong);
+      padding: 22px;
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+    }
+
+    .tracker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
     }
 
     .tracker-card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .tracker-form {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
     }
 
+    .tracker-form input {
+      font-family: "JetBrains Mono", monospace;
+      text-transform: uppercase;
+    }
+
     .tracker-hints {
-      margin-top: 10px;
-      font-size: 0.85rem;
+      margin-top: 12px;
+      font-size: 0.82rem;
       color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .hint-chip {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
       padding: 2px 8px;
       cursor: pointer;
-      font-family: monospace;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--ink);
     }
 
     .hint-chip:hover {
-      background: #e0e7ff;
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     /* Sections */
-    section {
-      padding: 48px 0;
+    section { padding: 48px 0; }
+
+    .section-head {
+      margin-bottom: 26px;
     }
 
     .section-title {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-      color: var(--dark);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 28px;
+      font-size: 0.95rem;
     }
 
-    /* Cards Grid */
+    /* Services Grid */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    .service-card:hover {
+      border-color: var(--border-strong);
+    }
+
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 8px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 16px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
     }
 
     .price-row {
@@ -272,33 +350,33 @@
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 12px;
       margin-top: auto;
     }
 
     .price-tag {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
     }
 
-    /* Two-Column Forms & Calculator */
+    /* Forms & Calculator */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
     }
 
-    .form-group {
-      margin-bottom: 16px;
-    }
+    .form-group { margin-bottom: 15px; }
 
     label {
       display: block;
       font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
+      font-size: 0.87rem;
+      color: var(--ink);
+      margin-bottom: 5px;
     }
 
     input[type="text"],
@@ -307,29 +385,26 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.93rem;
       font-family: inherit;
-      transition: border-color 0.2s;
-      background: #fff;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color 0.15s;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
 
-    input.invalid,
-    textarea.invalid {
+    input.invalid, textarea.invalid {
       border-color: var(--danger);
-      background: #fff8f8;
+      background: #fff9f9;
     }
 
-    /* Phone Prefix Input */
     .phone-input-group {
       display: flex;
       align-items: stretch;
@@ -338,37 +413,37 @@
     .phone-prefix {
       display: flex;
       align-items: center;
-      padding: 0 12px;
+      padding: 0 11px;
       background: var(--bg);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-right: none;
-      border-radius: 8px 0 0 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
+      border-radius: 6px 0 0 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
       user-select: none;
     }
 
     .phone-input-group input[type="tel"] {
-      border-radius: 0 8px 8px 0;
+      border-radius: 0 6px 6px 0;
+      font-family: "JetBrains Mono", monospace;
     }
 
     .error-msg {
       color: var(--danger);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       margin-top: 4px;
       display: none;
     }
 
-    .error-msg.visible {
-      display: block;
-    }
+    .error-msg.visible { display: block; }
 
     .calc-result {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 6px;
+      padding: 14px 16px;
       margin: 16px 0;
       display: flex;
       justify-content: space-between;
@@ -376,28 +451,27 @@
     }
 
     .calc-total {
-      font-size: 1.4rem;
-      font-weight: 800;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
       color: var(--primary);
     }
 
     /* Alerts & Progress */
     .alert {
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin-top: 16px;
-      font-size: 0.93rem;
+      padding: 13px 15px;
+      border-radius: 6px;
+      margin-top: 14px;
+      font-size: 0.9rem;
       display: none;
     }
 
-    .alert.visible {
-      display: block;
-    }
+    .alert.visible { display: block; }
 
     .alert-success {
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #86efac;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--primary);
     }
 
     .alert-danger {
@@ -409,54 +483,78 @@
     .status-steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 14px;
+      gap: 5px;
+      margin-top: 12px;
     }
 
     .step {
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 6px 4px;
-      border-radius: 6px;
+      border-radius: 4px;
       background: var(--bg);
+      border: 1px solid var(--border);
       color: var(--muted);
       font-weight: 600;
     }
 
     .step.active {
       background: var(--primary);
+      border-color: var(--primary);
       color: #fff;
     }
 
     .step.done {
-      background: var(--success-bg);
-      color: var(--success);
+      background: var(--primary-soft);
+      border-color: #99f6e4;
+      color: var(--primary);
     }
 
     .master-note {
       margin-top: 10px;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.75);
+      padding: 8px 11px;
+      background: var(--bg);
       border-left: 3px solid var(--primary);
-      border-radius: 6px;
+      border-radius: 4px;
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     /* B2B Section */
     .b2b-box {
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 28px;
-      box-shadow: var(--shadow);
     }
 
-    /* Modal */
+    .b2b-list {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .b2b-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .b2b-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(24, 24, 27, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -464,33 +562,26 @@
       z-index: 200;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-backdrop.top-layer {
       z-index: 260;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(24, 24, 27, 0.68);
     }
 
     .modal {
       background: var(--surface);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       max-width: 1040px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      padding: 22px;
     }
 
-    .modal-sm {
-      max-width: 420px;
-    }
-
-    .modal-md {
-      max-width: 540px;
-    }
+    .modal-sm { max-width: 400px; }
+    .modal-md { max-width: 520px; }
 
     .modal-header {
       display: flex;
@@ -500,17 +591,20 @@
       flex-wrap: wrap;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
+    .modal-header h3 {
+      font-size: 1.15rem;
+      color: var(--ink);
     }
+
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     th, td {
@@ -522,20 +616,23 @@
 
     th {
       background: var(--bg);
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
-    .status-select {
-      min-width: 165px;
-    }
+    .status-select { min-width: 165px; }
 
     .admin-comment-preview {
       margin-top: 6px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--primary);
-      background: #eff6ff;
+      background: var(--primary-soft);
+      border: 1px solid #ccfbf1;
       padding: 4px 8px;
-      border-radius: 6px;
+      border-radius: 4px;
       display: inline-block;
     }
 
@@ -547,101 +644,83 @@
 
     .tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
     }
 
     .tab-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
       cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--ink);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--ink);
     }
 
     footer {
-      background: var(--dark);
-      color: #94a3b8;
-      padding: 28px 0;
-      text-align: center;
-      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 0.86rem;
       margin-top: 40px;
     }
 
-    @media (max-width: 820px) {
-      .hero-grid, .split-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 1.8rem;
-      }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* Mobile-friendly stacked cards for Admin Tables */
+    @media (max-width: 820px) {
+      .hero-grid, .split-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.75rem; }
+    }
+
     @media (max-width: 768px) {
-      .modal {
-        padding: 16px;
-      }
-
-      .admin-table thead {
-        display: none;
-      }
-
-      .admin-table,
-      .admin-table tbody,
-      .admin-table tr,
-      .admin-table td {
+      .modal { padding: 16px; }
+      .admin-table thead { display: none; }
+      .admin-table, .admin-table tbody, .admin-table tr, .admin-table td {
         display: block;
         width: 100%;
       }
-
       .admin-table tr {
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
         padding: 12px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
-
       .admin-table td {
         border-bottom: 1px solid var(--border);
         padding: 8px 0;
       }
-
-      .admin-table td:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
+      .admin-table td:last-child { border-bottom: none; padding-bottom: 0; }
       .admin-table td::before {
         content: attr(data-label);
         display: block;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
         color: var(--muted);
         margin-bottom: 4px;
       }
-
-      .status-select {
-        width: 100%;
-        min-width: 0;
-      }
-
-      .action-btns {
-        width: 100%;
-      }
-
-      .action-btns .btn {
-        flex: 1;
-      }
+      .status-select { width: 100%; min-width: 0; }
+      .action-btns { width: 100%; }
+      .action-btns .btn { flex: 1; }
     }
   </style>
 </head>
@@ -649,13 +728,20 @@
 
 <header>
   <div class="container nav-bar">
-    <a href="#" class="logo">TechFix <span>IT &amp; Repair</span></a>
+    <a href="#" class="logo">
+      <span class="logo-mark">TF</span>
+      TechFix
+      <span class="logo-tag">Service Lab</span>
+    </a>
     <nav aria-label="Головна навігація">
       <a href="#services">Послуги та прайс</a>
       <a href="#order-section">Калькулятор і заявка</a>
-      <a href="#b2b-section">Співпраця (B2B)</a>
+      <a href="#b2b-section">Для бізнесу (B2B)</a>
     </nav>
-    <button type="button" class="btn btn-admin" id="openAdminBtn">🔒 Панель майстра</button>
+    <button type="button" class="btn btn-outline btn-sm" id="openAdminBtn">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Кабінет майстра
+    </button>
   </div>
 </header>
 
@@ -664,20 +750,30 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1>Професійний ремонт техніки та IT-супровід бізнесу</h1>
-        <p>Швидка діагностика ноутбуків, ПК, смартфонів і мережевого обладнання. Оформлюйте заявку онлайн та відстежуйте статус ремонту в реальному часі.</p>
-        <a href="#order-section" class="btn btn-primary">Створити заявку на ремонт</a>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Прийом заявок онлайн • Пн–Сб 09:00–19:00
+        </div>
+        <h1>Ремонт комп'ютерної техніки та обслуговування мереж</h1>
+        <p>Апаратна діагностика ноутбуків, робочих станцій, смартфонів і налаштування мережевого обладнання. Реєструйте звернення онлайн та перевіряйте етап виконання за кодом.</p>
+        <div class="hero-actions">
+          <a href="#order-section" class="btn btn-primary">Оформити заявку</a>
+          <a href="#services" class="btn btn-outline">Переглянути прайс</a>
+        </div>
       </div>
 
       <div class="tracker-card">
-        <h2>Відстежити статус замовлення</h2>
-        <p style="font-size: 0.9rem; color: var(--muted);">Введіть трек-номер, отриманий при реєстрації заявки:</p>
+        <div class="tracker-header">
+          <h2>Перевірка статусу замовлення</h2>
+          <span class="mono" style="font-size: 0.78rem; color: var(--muted);">TRACKING</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--muted);">Введіть трек-код, отриманий під час реєстрації техніки:</p>
         <form class="tracker-form" id="trackForm" novalidate>
-          <input type="text" id="trackInput" placeholder="Наприклад, TF-101" aria-label="Трек-номер замовлення" required>
-          <button type="submit" class="btn btn-primary">Перевірити</button>
+          <input type="text" id="trackInput" placeholder="TF-101" aria-label="Трек-номер замовлення" required>
+          <button type="submit" class="btn btn-dark">Знайти</button>
         </form>
         <div class="tracker-hints">
-          Тестові коди в базі:
+          <span>Демо-замовлення:</span>
           <button type="button" class="hint-chip" data-code="TF-101">TF-101</button>
           <button type="button" class="hint-chip" data-code="TF-102">TF-102</button>
           <button type="button" class="hint-chip" data-code="TF-103">TF-103</button>
@@ -690,72 +786,74 @@
   <!-- Services -->
   <section id="services">
     <div class="container">
-      <h2 class="section-title">Послуги та базовий прайс</h2>
-      <p class="section-sub">Оберіть потрібну послугу — вона автоматично підставиться у форму заявки.</p>
+      <div class="section-head">
+        <h2 class="section-title">Послуги та базові розцінки</h2>
+        <p class="section-sub">Натисніть «Обрати», щоб автоматично перенести тип пристрою та опис робіт у форму заявки.</p>
+      </div>
       <div class="services-grid">
-        <article class="card">
+        <article class="card service-card">
           <div>
             <h3>Чистка та заміна термоінтерфейсу</h3>
-            <p>Повне розбирання ноутбука або ПК, очищення системи охолодження від пилу, заміна термопасти та термопрокладок.</p>
+            <p>Розбирання ноутбука або ПК, очищення системи охолодження від пилу, заміна термопасти та термопрокладок.</p>
           </div>
           <div class="price-row">
             <span class="price-tag">від 750 грн</span>
-            <button type="button" class="btn btn-outline select-service-btn" data-device="Ноутбук" data-issue="Чистка системи охолодження та заміна термопасти" data-price="750 грн">Замовити</button>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-device="Ноутбук" data-issue="Чистка системи охолодження та заміна термопасти" data-price="750 грн">Обрати</button>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card service-card">
           <div>
             <h3>Модульний та компонентний ремонт</h3>
             <p>Заміна матриць, клавіатур, акумуляторів, роз'ємів живлення та відновлення ланцюгів живлення материнських плат.</p>
           </div>
           <div class="price-row">
             <span class="price-tag">від 1100 грн</span>
-            <button type="button" class="btn btn-outline select-service-btn" data-device="Ноутбук" data-issue="Діагностика та ремонт апаратної частини" data-price="від 1100 грн">Замовити</button>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-device="Ноутбук" data-issue="Діагностика та ремонт апаратної частини" data-price="від 1100 грн">Обрати</button>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card service-card">
           <div>
             <h3>Налаштування мереж та MikroTik</h3>
-            <p>Проєктування локальних мереж, налаштування маршрутизаторів MikroTik, VLAN, VPN-тунелів та резервування інтернету.</p>
+            <p>Проєктування локальних мереж, конфігурація маршрутизаторів MikroTik, VLAN, VPN-тунелів та резервування каналу.</p>
           </div>
           <div class="price-row">
             <span class="price-tag">від 1200 грн</span>
-            <button type="button" class="btn btn-outline select-service-btn" data-device="Мережеве обладнання" data-issue="Налаштування мережевого обладнання та маршрутизації" data-price="від 1200 грн">Замовити</button>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-device="Мережеве обладнання" data-issue="Налаштування мережевого обладнання та маршрутизації" data-price="від 1200 грн">Обрати</button>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card service-card">
           <div>
             <h3>Встановлення ОС та оптимізація</h3>
-            <p>Інсталяція Windows / Linux, налаштування драйверів, антивірусного захисту та перенесення даних без втрат.</p>
+            <p>Інсталяція Windows / Linux, налаштування драйверів, базового захисту та перенесення робочих файлів без втрат.</p>
           </div>
           <div class="price-row">
             <span class="price-tag">600 грн</span>
-            <button type="button" class="btn btn-outline select-service-btn" data-device="ПК / Робоча станція" data-issue="Встановлення ОС, драйверів та базового ПЗ" data-price="600 грн">Замовити</button>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-device="ПК / Робоча станція" data-issue="Встановлення ОС, драйверів та базового ПЗ" data-price="600 грн">Обрати</button>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card service-card">
           <div>
             <h3>Ремонт смартфонів та планшетів</h3>
-            <p>Заміна дисплейних модулів, батарей, шлейфів зарядки та відновлення після потрапляння вологи.</p>
+            <p>Заміна дисплейних модулів, батарей, шлейфів зарядки та відновлення плат після потрапляння вологи.</p>
           </div>
           <div class="price-row">
             <span class="price-tag">від 900 грн</span>
-            <button type="button" class="btn btn-outline select-service-btn" data-device="Смартфон / Планшет" data-issue="Заміна компонентів смартфона / діагностика" data-price="від 900 грн">Замовити</button>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-device="Смартфон / Планшет" data-issue="Заміна компонентів смартфона / діагностика" data-price="від 900 грн">Обрати</button>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card service-card">
           <div>
             <h3>Відновлення даних з носіїв</h3>
-            <p>Відновлення видалених файлів та пошкоджених розділів із SSD, HDD та флеш-накопичувачів.</p>
+            <p>Відновлення видалених файлів та пошкоджених файлових систем із SSD, HDD та флеш-накопичувачів.</p>
           </div>
           <div class="price-row">
             <span class="price-tag">від 1000 грн</span>
-            <button type="button" class="btn btn-outline select-service-btn" data-device="Накопичувач даних" data-issue="Відновлення втрачених даних з носія" data-price="від 1000 грн">Замовити</button>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-device="Накопичувач даних" data-issue="Відновлення втрачених даних з носія" data-price="від 1000 грн">Обрати</button>
           </div>
         </article>
       </div>
@@ -763,12 +861,12 @@
   </section>
 
   <!-- Calculator + Order Form -->
-  <section id="order-section">
+  <section id="order-section" style="padding-top: 8px;">
     <div class="container split-grid">
       <!-- Calculator -->
       <div class="card">
-        <h2>Калькулятор вартості ремонту</h2>
-        <p style="margin-bottom: 16px;">Попередній розрахунок вартості та орієнтовного часу виконання робіт.</p>
+        <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Попередній розрахунок вартості</h2>
+        <p style="margin-bottom: 16px;">Оберіть категорію пристрою та тип робіт для оцінки бюджету.</p>
 
         <div class="form-group">
           <label for="calcDevice">Тип пристрою</label>
@@ -793,30 +891,30 @@
         </div>
 
         <div class="form-group">
-          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500;">
             <input type="checkbox" id="calcUrgent" style="width: auto;">
-            Терміновий ремонт поза чергою (+30%)
+            Термінове виконання поза чергою (+30%)
           </label>
         </div>
 
         <div class="calc-result">
           <div>
-            <div style="font-size: 0.85rem; color: var(--muted);">Орієнтовна вартість:</div>
+            <div style="font-size: 0.8rem; color: var(--muted);">Орієнтовна сума:</div>
             <div class="calc-total" id="calcPriceOutput">750 грн</div>
           </div>
           <div style="text-align: right;">
-            <div style="font-size: 0.85rem; color: var(--muted);">Термін:</div>
-            <strong id="calcTimeOutput">2–3 години</strong>
+            <div style="font-size: 0.8rem; color: var(--muted);">Орієнтовний час:</div>
+            <strong id="calcTimeOutput" style="font-size: 0.95rem;">2–3 години</strong>
           </div>
         </div>
 
-        <button type="button" class="btn btn-outline" id="applyCalcBtn" style="width: 100%;">Перенести розрахунок у заявку →</button>
+        <button type="button" class="btn btn-outline" id="applyCalcBtn" style="width: 100%;">Перенести розрахунок у заявку</button>
       </div>
 
       <!-- Order Form -->
       <div class="card">
-        <h2>Оформити онлайн-заявку</h2>
-        <p style="margin-bottom: 16px;">Заповніть форму — система зареєструє звернення в базі та видасть трек-код.</p>
+        <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Реєстрація заявки на ремонт</h2>
+        <p style="margin-bottom: 16px;">Після відправки ви отримаєте персональний код для відстеження.</p>
 
         <form id="orderForm" novalidate>
           <div class="form-group">
@@ -848,13 +946,13 @@
 
           <div class="form-group">
             <label for="orderIssue">Опис несправності *</label>
-            <textarea id="orderIssue" rows="3" placeholder="Опишіть проблему або бажану послугу..." required></textarea>
+            <textarea id="orderIssue" rows="3" placeholder="Вкажіть модель пристрою та симптоми несправності..." required></textarea>
             <div class="error-msg" id="errOrderIssue">Опишіть проблему детальніше (мінімум 5 символів)</div>
           </div>
 
           <input type="hidden" id="orderEstimatedPrice" value="За результатами діагностики">
 
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Відправити заявку</button>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Зареєструвати заявку</button>
         </form>
 
         <div id="orderAlert" class="alert" role="status"></div>
@@ -863,22 +961,22 @@
   </section>
 
   <!-- B2B Cooperation -->
-  <section id="b2b-section">
+  <section id="b2b-section" style="padding-top: 8px;">
     <div class="container">
       <div class="b2b-box split-grid">
         <div>
-          <h2 class="section-title">Налагодження співпраці (B2B)</h2>
-          <p style="margin-bottom: 14px;">Запрошуємо до партнерства локальні компанії, офіси, торгові мережі та постачальників комплектуючих.</p>
-          <ul style="padding-left: 20px; color: var(--muted);">
-            <li>Абонентське обслуговування комп'ютерної техніки та мереж офісу</li>
-            <li>Пріоритетний ремонт за безготівковим розрахунком</li>
-            <li>Оптові закупівлі комплектуючих та витратних матеріалів</li>
+          <h2 class="section-title">Співпраця з компаніями (B2B)</h2>
+          <p class="section-sub" style="margin-bottom: 12px;">Обслуговуємо офісну інфраструктуру, торгові точки та приймаємо пропозиції від постачальників комплектуючих.</p>
+          <ul class="b2b-list">
+            <li>Планове технічне обслуговування ПК, ноутбуків та мережевого обладнання</li>
+            <li>Пріоритетний ремонт з оплатою за безготівковим розрахунком</li>
+            <li>Партнерські закупівлі запчастин та витратних матеріалів</li>
           </ul>
         </div>
 
         <form id="b2bForm" novalidate>
           <div class="form-group">
-            <label for="b2bCompany">Назва організації / ФОП *</label>
+            <label for="b2bCompany">Назва організації або ФОП *</label>
             <input type="text" id="b2bCompany" placeholder="ТОВ «Смарт-Рітейл»" required>
             <div class="error-msg" id="errB2bCompany">Вкажіть назву організації</div>
           </div>
@@ -892,7 +990,7 @@
           <div class="form-group">
             <label for="b2bContact">Телефон або Email для зв'язку *</label>
             <input type="text" id="b2bContact" placeholder="partner@company.ua або 0991234567" required>
-            <div class="error-msg" id="errB2bContact">Введіть коректні контактні дані</div>
+            <div class="error-msg" id="errB2bContact">Введіть коректний Email або номер телефону (0XXXXXXXXX)</div>
           </div>
 
           <div class="form-group">
@@ -905,12 +1003,12 @@
           </div>
 
           <div class="form-group">
-            <label for="b2bDetails">Коментар або пропозиція *</label>
-            <textarea id="b2bDetails" rows="2" placeholder="Коротко опишіть потреби вашої компанії..." required></textarea>
-            <div class="error-msg" id="errB2bDetails">Додайте короткий опис запиту (мінімум 5 символів)</div>
+            <label for="b2bDetails">Суть звернення *</label>
+            <textarea id="b2bDetails" rows="2" placeholder="Коротко опишіть задачу або умови співпраці..." required></textarea>
+            <div class="error-msg" id="errB2bDetails">Додайте опис звернення (мінімум 5 символів)</div>
           </div>
 
-          <button type="submit" class="btn btn-primary">Надіслати запит на співпрацю</button>
+          <button type="submit" class="btn btn-dark">Надіслати запит</button>
           <div id="b2bAlert" class="alert" role="status"></div>
         </form>
       </div>
@@ -919,8 +1017,9 @@
 </main>
 
 <footer>
-  <div class="container">
-    <p>TechFix Service Platform &copy; 2026 — Клієнт-серверний вебзастосунок (FastAPI + PostgreSQL)</p>
+  <div class="container footer-row">
+    <span>TechFix Service Lab &copy; 2026</span>
+    <span class="mono" style="font-size: 0.8rem;">FastAPI + PostgreSQL</span>
   </div>
 </footer>
 
@@ -928,19 +1027,21 @@
 <div class="modal-backdrop" id="loginModal" aria-hidden="true">
   <div class="modal modal-sm" role="dialog" aria-labelledby="loginModalTitle">
     <div class="modal-header">
-      <h3 id="loginModalTitle">Авторизація майстра</h3>
-      <button type="button" class="btn btn-outline" id="closeLoginModal" style="padding: 4px 10px;">✕</button>
+      <h3 id="loginModalTitle">Вхід для майстра</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="closeLoginModal" aria-label="Закрити">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
     <form id="adminLoginForm" novalidate>
       <div class="form-group">
-        <label for="adminPasswordInput">Пароль доступу до панелі</label>
-        <input type="password" id="adminPasswordInput" placeholder="Введіть пароль адміністратора" required>
+        <label for="adminPasswordInput">Пароль адміністратора</label>
+        <input type="password" id="adminPasswordInput" placeholder="Введіть пароль" required>
         <div class="error-msg" id="errAdminLogin"></div>
       </div>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
-        Тестовий пароль за замовчуванням: <code>admin2026</code>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 14px;">
+        Демо-пароль: <code class="mono">admin2026</code>
       </p>
-      <button type="submit" class="btn btn-primary" style="width: 100%;">Увійти в систему</button>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Увійти</button>
     </form>
   </div>
 </div>
@@ -949,17 +1050,22 @@
 <div class="modal-backdrop" id="adminModal" aria-hidden="true">
   <div class="modal" role="dialog" aria-labelledby="adminModalTitle">
     <div class="modal-header">
-      <h3 id="adminModalTitle">Панель керування сервісного центру</h3>
+      <h3 id="adminModalTitle">Робочий кабінет сервісного центру</h3>
       <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">↻ Оновити</button>
+        <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          Оновити
+        </button>
         <button type="button" class="btn btn-danger btn-sm" id="logoutAdminBtn">Вийти</button>
-        <button type="button" class="btn btn-outline btn-sm" id="closeAdminModal">✕</button>
+        <button type="button" class="btn btn-outline btn-sm" id="closeAdminModal" aria-label="Закрити">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
 
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="ordersTab">Заявки на ремонт</button>
-      <button type="button" class="tab-btn" data-tab="b2bTab">B2B-співпраця</button>
+      <button type="button" class="tab-btn" data-tab="b2bTab">B2B-запити</button>
     </div>
 
     <div id="ordersTab" class="table-wrap">
@@ -987,6 +1093,7 @@
             <th>Зв'язок</th>
             <th>Напрям</th>
             <th>Деталі</th>
+            <th>Дія</th>
           </tr>
         </thead>
         <tbody id="adminB2bBody"></tbody>
@@ -999,8 +1106,10 @@
 <div class="modal-backdrop top-layer" id="editOrderModal" aria-hidden="true">
   <div class="modal modal-md" role="dialog" aria-labelledby="editModalTitle">
     <div class="modal-header">
-      <h3 id="editModalTitle">Редагування замовлення <span id="editTrackLabel"></span></h3>
-      <button type="button" class="btn btn-outline" id="closeEditModal" style="padding: 4px 10px;">✕</button>
+      <h3 id="editModalTitle">Редагування замовлення <span class="mono" id="editTrackLabel"></span></h3>
+      <button type="button" class="btn btn-outline btn-sm" id="closeEditModal" aria-label="Закрити">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
     <form id="editOrderForm" novalidate>
       <input type="hidden" id="editTrackCode">
@@ -1016,7 +1125,7 @@
       </div>
 
       <div class="form-group">
-        <label for="editOrderIssue">Підсумковий перелік робіт / несправність *</label>
+        <label for="editOrderIssue">Підсумковий перелік робіт *</label>
         <textarea id="editOrderIssue" rows="3" required></textarea>
         <div class="error-msg" id="errEditIssue">Опис робіт не може бути порожнім (мінімум 3 символи)</div>
       </div>
@@ -1028,7 +1137,7 @@
       </div>
 
       <div class="form-group">
-        <label for="editOrderComment">Коментар майстра (відображається клієнту в трекері)</label>
+        <label for="editOrderComment">Коментар майстра (видимий клієнту в трекері)</label>
         <textarea id="editOrderComment" rows="3" placeholder="Результати діагностики, рекомендації або інформація про готовність..."></textarea>
       </div>
 
@@ -1133,9 +1242,9 @@
 
       resultBox.className = "alert alert-success visible";
       resultBox.innerHTML = `
-        <strong>Замовлення ${escapeHtml(data.track_code)}</strong> — ${escapeHtml(data.device_type)}<br>
-        <span style="font-size:0.88rem;">Роботи: ${escapeHtml(data.issue)}</span><br>
-        <span style="font-size:0.88rem;">Вартість: <strong>${escapeHtml(data.estimated_price)}</strong></span>
+        <strong class="mono">${escapeHtml(data.track_code)}</strong> — <strong>${escapeHtml(data.device_type)}</strong><br>
+        <span style="font-size:0.86rem; color:var(--muted);">Роботи: ${escapeHtml(data.issue)}</span><br>
+        <span style="font-size:0.86rem;">Вартість: <strong class="mono">${escapeHtml(data.estimated_price)}</strong></span>
         ${commentHtml}
         <div class="status-steps">${stepsHtml}</div>
       `;
@@ -1184,6 +1293,14 @@
     return /^0\d{9}$/.test(cleaned);
   }
 
+  function isValidEmailOrUaPhone(value) {
+    const trimmed = value.trim();
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const phoneCleaned = trimmed.replace(/[\s\-\(\)]/g, "");
+    const phoneRegex = /^\+?3?8?0\d{9}$/;
+    return emailRegex.test(trimmed) || phoneRegex.test(phoneCleaned);
+  }
+
   // --- Submit Repair Order ---
   document.getElementById("orderForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1227,9 +1344,9 @@
 
       alertBox.className = "alert alert-success visible";
       alertBox.innerHTML = `
-        Заявку успішно створено! Ваш трек-номер: <strong>${escapeHtml(data.track_code)}</strong>.
+        Заявку зареєстровано. Ваш код відстеження: <strong class="mono">${escapeHtml(data.track_code)}</strong>
         <button type="button" class="hint-chip" style="margin-left:8px;" onclick="document.getElementById('trackInput').value='${escapeHtml(data.track_code)}'; lookupOrder('${escapeHtml(data.track_code)}'); window.scrollTo({top:0, behavior:'smooth'});">
-          Відстежити зараз
+          Перевірити статус
         </button>
       `;
       e.target.reset();
@@ -1251,7 +1368,7 @@
 
     const v1 = companyInput.value.trim().length >= 2;
     const v2 = personInput.value.trim().length >= 2;
-    const v3 = contactInput.value.trim().length >= 5;
+    const v3 = isValidEmailOrUaPhone(contactInput.value);
     const v4 = detailsInput.value.trim().length >= 5;
 
     setFieldError(companyInput, document.getElementById("errB2bCompany"), !v1);
@@ -1276,8 +1393,9 @@
 
       const data = await res.json();
       if (!res.ok) {
+        const msg = Array.isArray(data.detail) ? data.detail[0].msg : (data.detail || "Перевірте коректність заповнення полів.");
         alertBox.className = "alert alert-danger visible";
-        alertBox.textContent = "Перевірте коректність заповнення полів.";
+        alertBox.textContent = msg;
         return;
       }
 
@@ -1384,17 +1502,17 @@
           `<option value="${escapeHtml(st)}" ${st === o.status ? "selected" : ""}>${escapeHtml(st)}</option>`
         ).join("");
         const commentBadge = o.admin_comment
-          ? `<div><span class="admin-comment-preview">💬 ${escapeHtml(o.admin_comment)}</span></div>`
+          ? `<div><span class="admin-comment-preview">Примітка: ${escapeHtml(o.admin_comment)}</span></div>`
           : "";
         return `
           <tr>
-            <td data-label="Код замовлення"><strong>${escapeHtml(o.track_code)}</strong></td>
-            <td data-label="Клієнт / Телефон">${escapeHtml(o.client_name)}<br><small style="color:var(--muted)">${escapeHtml(o.phone)}</small></td>
+            <td data-label="Код"><strong class="mono">${escapeHtml(o.track_code)}</strong></td>
+            <td data-label="Клієнт / Телефон">${escapeHtml(o.client_name)}<br><small class="mono" style="color:var(--muted)">${escapeHtml(o.phone)}</small></td>
             <td data-label="Пристрій та роботи">
               <strong>${escapeHtml(o.device_type)}</strong>: ${escapeHtml(o.issue)}
               ${commentBadge}
             </td>
-            <td data-label="Сума"><strong>${escapeHtml(o.estimated_price)}</strong></td>
+            <td data-label="Сума"><strong class="mono">${escapeHtml(o.estimated_price)}</strong></td>
             <td data-label="Статус">
               <select class="status-select" aria-label="Статус для ${escapeHtml(o.track_code)}" onchange="updateOrderStatus('${escapeHtml(o.track_code)}', this.value)">
                 ${options}
@@ -1402,7 +1520,7 @@
             </td>
             <td data-label="Дії">
               <div class="action-btns">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openEditOrder('${escapeHtml(o.track_code)}')">✏️ Редагувати</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openEditOrder('${escapeHtml(o.track_code)}')">Змінити</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeHtml(o.track_code)}')">Видалити</button>
               </div>
             </td>
@@ -1415,11 +1533,14 @@
         <tr>
           <td data-label="Організація"><strong>${escapeHtml(b.company_name)}</strong></td>
           <td data-label="Контактна особа">${escapeHtml(b.contact_person)}</td>
-          <td data-label="Зв'язок">${escapeHtml(b.contact_info)}</td>
+          <td data-label="Зв'язок" class="mono" style="font-size:0.84rem;">${escapeHtml(b.contact_info)}</td>
           <td data-label="Напрям">${escapeHtml(b.cooperation_type)}</td>
           <td data-label="Деталі">${escapeHtml(b.details)}</td>
+          <td data-label="Дія">
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteB2b(${b.id})">Видалити</button>
+          </td>
         </tr>
-      `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">Поки немає B2B-запитів</td></tr>`;
+      `).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Нових B2B-запитів немає</td></tr>`;
     } catch {
       alert("Не вдалося завантажити дані з сервера.");
     }
@@ -1511,6 +1632,16 @@
     if (!confirm(`Видалити замовлення ${trackCode}?`)) return;
     const token = getAdminToken();
     await fetch(`/api/admin/orders/${encodeURIComponent(trackCode)}`, {
+      method: "DELETE",
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    loadAdminData();
+  };
+
+  window.deleteB2b = async function(id) {
+    if (!confirm("Видалити цей B2B-запит?")) return;
+    const token = getAdminToken();
+    await fetch(`/api/admin/b2b/${id}`, {
       method: "DELETE",
       headers: { "Authorization": `Bearer ${token}` }
     });

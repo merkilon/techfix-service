@@ -18,8 +18,6 @@
       --success-bg: #dcfce7;
       --danger: #b91c1c;
       --danger-bg: #fee2e2;
-      --warning: #b45309;
-      --warning-bg: #fef3c7;
       --radius: 12px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
@@ -322,6 +320,30 @@
     textarea.invalid {
       border-color: var(--danger);
       background: #fff8f8;
+    }
+
+    /* Phone Prefix Input */
+    .phone-input-group {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .phone-input-group input[type="tel"] {
+      border-radius: 0 8px 8px 0;
     }
 
     .error-msg {
@@ -695,8 +717,11 @@
 
           <div class="form-group">
             <label for="clientPhone">Контактний телефон *</label>
-            <input type="tel" id="clientPhone" placeholder="+380991234567" required>
-            <div class="error-msg" id="errClientPhone">Введіть коректний український номер (+380XXXXXXXXX)</div>
+            <div class="phone-input-group">
+              <span class="phone-prefix">+38</span>
+              <input type="tel" id="clientPhone" placeholder="099 123 45 67" maxlength="14" required>
+            </div>
+            <div class="error-msg" id="errClientPhone">Введіть 10 цифр номера, починаючи з 0 (наприклад, 0991234567)</div>
           </div>
 
           <div class="form-group">
@@ -755,7 +780,7 @@
 
           <div class="form-group">
             <label for="b2bContact">Телефон або Email для зв'язку *</label>
-            <input type="text" id="b2bContact" placeholder="partner@company.ua або +380..." required>
+            <input type="text" id="b2bContact" placeholder="partner@company.ua або 0991234567" required>
             <div class="error-msg" id="errB2bContact">Введіть коректні контактні дані</div>
           </div>
 
@@ -970,9 +995,20 @@
     }
   }
 
-  function isValidUaPhone(phone) {
+  // Автоочистка префикса +38 / 38 при вставке полного номера
+  const clientPhoneInput = document.getElementById("clientPhone");
+  clientPhoneInput.addEventListener("input", () => {
+    let val = clientPhoneInput.value.replace(/[\s\-\(\)]/g, "");
+    if (val.startsWith("+380")) {
+      clientPhoneInput.value = val.slice(3);
+    } else if (val.startsWith("380")) {
+      clientPhoneInput.value = val.slice(2);
+    }
+  });
+
+  function isValidLocalUaPhone(phone) {
     const cleaned = phone.replace(/[\s\-\(\)]/g, "");
-    return /^\+?3?8?0\d{9}$/.test(cleaned);
+    return /^0\d{9}$/.test(cleaned);
   }
 
   // --- Submit Repair Order ---
@@ -984,7 +1020,7 @@
     const alertBox = document.getElementById("orderAlert");
 
     const nameValid = nameInput.value.trim().length >= 2;
-    const phoneValid = isValidUaPhone(phoneInput.value.trim());
+    const phoneValid = isValidLocalUaPhone(phoneInput.value.trim());
     const issueValid = issueInput.value.trim().length >= 5;
 
     setFieldError(nameInput, document.getElementById("errClientName"), !nameValid);
@@ -993,13 +1029,15 @@
 
     if (!nameValid || !phoneValid || !issueValid) return;
 
+    const cleanLocalPhone = phoneInput.value.replace(/[\s\-\(\)]/g, "");
+
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           client_name: nameInput.value.trim(),
-          phone: phoneInput.value.trim(),
+          phone: `+38${cleanLocalPhone}`,
           device_type: document.getElementById("orderDevice").value,
           issue: issueInput.value.trim(),
           estimated_price: document.getElementById("orderEstimatedPrice").value

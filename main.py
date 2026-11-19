@@ -32,7 +32,7 @@ Base = declarative_base()
 ALLOWED_STATUSES = [
     "Прийнято в роботу",
     "Діагностика",
-    "В ремонті",
+    "В роботі",
     "Готово до видачі",
 ]
 
@@ -120,7 +120,7 @@ def seed_initial_data():
                     device_type="Мережеве обладнання",
                     issue="Налаштування маршрутизатора MikroTik, DHCP та резервного каналу",
                     estimated_price="1200 грн",
-                    status="В ремонті",
+                    status="В роботі",
                     admin_comment="Конфігурацію збережено, тестуємо автоматичне перемикання каналів.",
                 ),
                 OrderModel(

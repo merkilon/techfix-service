@@ -32,52 +32,6 @@ def ensure_schema():
 
 ensure_schema()
 
-
-def seed_initial_data():
-    db = SessionLocal()
-    try:
-        if db.query(OrderModel).count() == 0:
-            demo_orders = [
-                OrderModel(
-                    track_code="TF-101",
-                    client_name="Олександр Коваленко",
-                    phone="+380671112233",
-                    device_type="Ноутбук",
-                    issue="Заміна термопасти Arctic MX-4, чистка системи охолодження та заміна кулера",
-                    estimated_price="950 грн",
-                    status="Готово до видачі",
-                    admin_comment="Система охолодження очищена, температура під навантаженням знизилась на 18°C. Можна забирати.",
-                ),
-                OrderModel(
-                    track_code="TF-102",
-                    client_name="Ірина Мельник",
-                    phone="+380504445566",
-                    device_type="Мережеве обладнання",
-                    issue="Налаштування маршрутизатора MikroTik, DHCP та резервного каналу",
-                    estimated_price="1200 грн",
-                    status="В роботі",
-                    admin_comment="Конфігурацію збережено, тестуємо автоматичне перемикання каналів.",
-                ),
-                OrderModel(
-                    track_code="TF-103",
-                    client_name="Дмитро Савченко",
-                    phone="+380937778899",
-                    device_type="ПК / Робоча станція",
-                    issue="Не вмикається після стрибка напруги, перевірка блоку живлення",
-                    estimated_price="від 600 грн",
-                    status="Діагностика",
-                    admin_comment="Перевіряємо ланцюги живлення материнської плати та БЖ.",
-                ),
-            ]
-            db.add_all(demo_orders)
-            db.commit()
-    finally:
-        db.close()
-
-
-seed_initial_data()
-
-
 def create_admin_token() -> str:
     expires = str(int(time.time()) + 60 * 60 * 12)
     signature = hmac.new(SECRET_KEY.encode(), expires.encode(), hashlib.sha256).hexdigest()

@@ -20,6 +20,7 @@ SECRET_KEY = os.getenv("SECRET_KEY", f"techfix-secret-{ADMIN_PASSWORD}")
 
 Base.metadata.create_all(bind=engine)
 
+#fffff
 
 def ensure_schema():
     inspector = inspect(engine)
